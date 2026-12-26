@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import DayPicker from './DayPicker.jsx'
 
 // "short" is the name on the phone, where five buttons share one row
 const PAGES = [
@@ -32,6 +33,7 @@ export default function Menu() {
           </NavLink>
         ))}
       </nav>
+      <DayPicker />
     </header>
   )
 }

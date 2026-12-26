@@ -6,11 +6,14 @@ import '@fontsource/atkinson-hyperlegible/700.css'
 import '@fontsource/bricolage-grotesque/800.css'
 import './styles.css'
 import App from './App.jsx'
+import { AppDataProvider } from './logic/AppData.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HashRouter>
-      <App />
+      <AppDataProvider>
+        <App />
+      </AppDataProvider>
     </HashRouter>
   </StrictMode>,
 )
