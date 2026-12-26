@@ -1,0 +1,475 @@
+/* The page fills the window. The rows and the chart grow to use all the height. */
+.orders {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A warning at the top goes from edge to edge */
+.orders > .note {
+  padding: 12px 32px;
+  border-radius: 0;
+}
+
+.orders > .note + .note {
+  border-top: 1px solid var(--yellow);
+}
+
+.orders-columns {
+  flex: 1;
+  display: flex;
+}
+
+/* Left: the list */
+.list {
+  flex: 1 1 540px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+}
+
+.list-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 32px 20px;
+}
+
+.list-top h1 {
+  font-size: clamp(26px, 2.05vw, 34px);
+  white-space: nowrap;
+}
+
+.list-top p {
+  margin: 6px 0 0;
+}
+
+.day-buttons {
+  flex: none;
+}
+
+.day-buttons > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 17px;
+}
+
+.day-buttons > div {
+  display: flex;
+  overflow: hidden;
+  border: 2px solid var(--aubergine);
+  border-radius: 10px;
+}
+
+.day-buttons button {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: white;
+  cursor: pointer;
+}
+
+.day-buttons button + button {
+  border-left: 2px solid var(--aubergine);
+}
+
+.day-buttons button[aria-pressed='true'] {
+  background: var(--aubergine);
+  color: white;
+  font-weight: 700;
+}
+
+.day-buttons button:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--yellow);
+}
+
+.rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  flex: 1 0 64px;
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 32px;
+  text-decoration: none;
+}
+
+.row:hover {
+  background: #f3f6fa;
+}
+
+.row[aria-current] {
+  background: var(--pale-blue);
+}
+
+.row.off {
+  padding-right: 32px;
+  color: var(--muted);
+}
+
+.off .vegetable-icon {
+  opacity: 0.6;
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 20.5px;
+  line-height: 1.25;
+}
+
+.row-info {
+  display: block;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--soft-yellow);
+  color: var(--aubergine);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.list-bottom {
+  padding: 18px 32px 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* Right: the details of one vegetable */
+.details {
+  flex: 1.35 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 0 24px 40px;
+}
+
+.back-link {
+  display: none;
+}
+
+.details-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.details-top h2 {
+  flex: 1;
+  font-size: 36px;
+}
+
+.details h2 .hint {
+  font-family: var(--text);
+  font-size: 24px;
+}
+
+.details-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: 40px;
+}
+
+.steps {
+  margin: 0;
+  font-size: 20.5px;
+}
+
+.steps div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+}
+
+.steps dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.steps div:last-child {
+  margin-top: 4px;
+  padding: 10px 0 0;
+  border-top: 3px solid var(--aubergine);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.not-on-sale {
+  justify-content: center;
+  padding: 24px 40px;
+}
+
+.not-on-sale .details-body {
+  flex: none;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.not-on-sale h2 {
+  font-size: 40px;
+}
+
+.not-on-sale h2 .hint {
+  display: block;
+  margin-top: 6px;
+}
+
+.not-on-sale p {
+  margin: 0;
+}
+
+/* Chart: each day is a column. The space on top and the bar share the height. */
+.chart-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-box h3 {
+  margin-bottom: 4px;
+  font-family: var(--text);
+  font-size: 18.5px;
+  font-weight: 700;
+}
+
+.chart {
+  flex: 1 0 145px;
+  display: flex;
+  gap: 7px;
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.chart-day {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-space,
+.chart-bar {
+  flex: 1 1 0;
+}
+
+.chart-bar {
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+}
+
+.forecast {
+  font-weight: 700;
+}
+
+.forecast .chart-bar {
+  border: 2px dashed var(--aubergine);
+  border-bottom: 0;
+  background: var(--yellow);
+}
+
+/* Small laptop: the day buttons go under the title */
+@media (max-width: 1300px) {
+  .list-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .day-buttons button {
+    flex: 1;
+  }
+}
+
+/* Phone: one column. The list, or the details, never both. */
+@media (max-width: 1080px) {
+  .orders > .note {
+    padding: 9px 16px;
+    font-size: 16px;
+  }
+
+  .list {
+    border-right: 0;
+  }
+
+  .orders:not(.showing-details) .details,
+  .showing-details .list,
+  .showing-details > .note {
+    display: none;
+  }
+
+  .list-top {
+    padding: 12px 16px 10px;
+  }
+
+  .list-top h1 {
+    font-size: 26px;
+  }
+
+  .list-top p {
+    margin: 2px 0 0;
+  }
+
+  .day-buttons > span {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  .rows li {
+    flex: 0 0 57px;
+  }
+
+  .row {
+    gap: 11px;
+    padding-left: 16px;
+  }
+
+  .row.off {
+    padding-right: 16px;
+  }
+
+  /* The details are on another screen here, so no line is marked as open */
+  .row[aria-current] {
+    background: none;
+  }
+
+  .row .vegetable-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .row-text {
+    font-size: 19px;
+  }
+
+  .row-info {
+    font-size: 15.5px;
+  }
+
+  .badge {
+    margin-left: 4px;
+    padding: 1px 5px;
+    font-size: 13px;
+  }
+
+  /* No room for both on a small screen */
+  .row-text:has(.badge) .hint,
+  .no-order {
+    display: none;
+  }
+
+  .list-bottom {
+    margin-top: auto;
+    padding: 8px 16px 10px;
+    border-top: 0;
+  }
+
+  .details {
+    gap: 12px;
+    padding: 0 0 18px 16px;
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+  }
+
+  .details-top {
+    gap: 12px;
+  }
+
+  .details-top .vegetable-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .details-top h2 {
+    font-size: 28px;
+  }
+
+  .details h2 .hint {
+    display: block;
+    font-size: 17px;
+  }
+
+  .details-body {
+    gap: 14px;
+    padding-right: 16px;
+  }
+
+  .steps {
+    font-size: 18px;
+  }
+
+  .steps div {
+    padding: 5px 0;
+  }
+
+  .steps div:last-child {
+    font-size: 20.5px;
+  }
+
+  .not-on-sale {
+    justify-content: flex-start;
+    padding: 0 16px 18px;
+  }
+
+  .not-on-sale h2 {
+    font-size: 30px;
+  }
+
+  .chart-box {
+    flex: none;
+  }
+
+  .chart-box h3 {
+    font-size: 16px;
+  }
+
+  .chart {
+    flex: none;
+    height: 170px;
+    gap: 3px;
+    font-size: 14.5px;
+  }
+
+  /* Too narrow for 14 numbers, so only the highest day and the forecast show one */
+  .chart-day:not(.forecast, .highest) .chart-kg {
+    visibility: hidden;
+  }
+}
+
+/* Very small phone: only the short name fits */
+@media (max-width: 380px) {
+  .row .hint {
+    display: none;
+  }
+}

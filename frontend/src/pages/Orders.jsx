@@ -1,46 +1,74 @@
+import { Link, useParams } from 'react-router-dom'
+import DayButtons from '../components/DayButtons.jsx'
+import Note from '../components/Note.jsx'
+import VegetableDetails from '../components/VegetableDetails.jsx'
+import VegetableRow from '../components/VegetableRow.jsx'
 import { useAppData } from '../logic/AppData.jsx'
-import { totalOrder, workOutDay } from '../logic/order.js'
+import { addDays, weekday } from '../logic/dates.js'
+import { totalOrder } from '../logic/order.js'
+import './Orders.css'
 
-// A plain table for now, to see that the formula works. Step 3 turns it into the designed page.
+// Laptop: the list and the details side by side.
+// Phone: only the list, or only the details when the address holds a vegetable code.
 export default function Orders() {
-  const { day } = useAppData()
-  const vegetables = workOutDay(day, 1)
+  const { day, buyDays, stock, vegetables } = useAppData()
+  const { code } = useParams()
+
+  const chosen = vegetables.find((v) => String(v.code) === code)
+  const open = chosen ?? vegetables.find((v) => v.result)
+
+  const first = weekday(addDays(day.today, 1))
+  const lastDate = addDays(day.today, buyDays)
+  const last = weekday(lastDate)
+  const festivals = day.festivals.filter((f) => f.date <= lastDate)
 
   return (
-    <main className="page">
-      <h1>Orders</h1>
-      <p>{totalOrder(vegetables)} kg in total, with no stock entered yet</p>
-      <div className="table-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Vegetable</th>
-              <th>Should sell</th>
-              <th>Extra, to be safe</th>
-              <th>Extra, because some spoils</th>
-              <th>Order</th>
-            </tr>
-          </thead>
-          <tbody>
-            {vegetables.map(({ code, name, result }) => (
-              <tr key={code}>
-                <th scope="row">{name}</th>
-                {result ? (
-                  <>
-                    <td>{result.sell} kg</td>
-                    <td>{result.extra} kg</td>
-                    <td>{result.spoil} kg</td>
-                    <td>
-                      <strong>{result.order} kg</strong>
-                    </td>
-                  </>
-                ) : (
-                  <td colSpan="4">Not on sale</td>
-                )}
-              </tr>
+    <main className={chosen ? 'orders showing-details' : 'orders'}>
+      {festivals.map((f) => (
+        <Note key={f.date} warning>
+          <strong>
+            {f.date === addDays(day.today, 1) ? `Tomorrow is ${f.name}.` : `${f.name} is on ${weekday(f.date)}.`}
+          </strong>{' '}
+          Festival sales are harder to predict. Check the amounts before you send.
+        </Note>
+      ))}
+      {!stock && (
+        <Note warning>
+          <strong>You have not entered stock today.</strong> These amounts are for an empty shop, so they may be
+          too high. <Link to="/stock">Enter what is left</Link>
+        </Note>
+      )}
+
+      <div className="orders-columns">
+        <section className="list" aria-label="Order list">
+          <div className="list-top">
+            <div>
+              <h1>Order for {buyDays === 1 ? first : `${buyDays} days`}</h1>
+              <p aria-live="polite">
+                {/* Short names here, so the line never wraps and the buttons never move */}
+                {buyDays > 1 && `${first.slice(0, 3)} ${buyDays === 2 ? 'and' : 'to'} ${last.slice(0, 3)}, `}
+                {totalOrder(vegetables)} kg in total
+              </p>
+            </div>
+            <DayButtons />
+          </div>
+          <ul className="rows">
+            {vegetables.map((v) => (
+              <VegetableRow key={v.code} vegetable={v} buyDays={buyDays} isOpen={v === open} />
             ))}
-          </tbody>
-        </table>
+          </ul>
+          <div className="list-bottom">
+            <Link to="/send" className="button">
+              Check and send order
+            </Link>
+          </div>
+        </section>
+
+        <VegetableDetails
+          vegetable={open}
+          buyDays={buyDays}
+          when={buyDays === 1 ? `on ${first}` : `in ${buyDays} days`}
+        />
       </div>
     </main>
   )

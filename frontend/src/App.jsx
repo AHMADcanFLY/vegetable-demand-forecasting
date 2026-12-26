@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Menu from './components/Menu.jsx'
 import { useAppData } from './logic/AppData.jsx'
 import About from './pages/About.jsx'
@@ -12,6 +13,12 @@ import Stock from './pages/Stock.jsx'
 // The menu stays on screen. Only the page below it changes.
 export default function App() {
   const { status } = useAppData()
+  const page = useLocation().pathname.split('/')[1]
+
+  // Every page starts at the top
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [page])
 
   return (
     <div className="app">
@@ -23,7 +30,7 @@ export default function App() {
       {status === 'ready' && (
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/orders" element={<Orders />} />
+          <Route path="/orders/:code?" element={<Orders />} />
           <Route path="/stock" element={<Stock />} />
           <Route path="/send" element={<Send />} />
           <Route path="/sent" element={<Sent />} />
