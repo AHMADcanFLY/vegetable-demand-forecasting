@@ -342,66 +342,6 @@
   flex: 1;
 }
 
-.change-dialog {
-  width: 480px;
-  max-width: 92vw;
-  padding: 32px;
-  border: 0;
-  border-radius: 20px;
-  color: inherit;
-}
-
-.change-dialog::backdrop {
-  background: rgb(53 24 60 / 60%);
-}
-
-.change-dialog form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.change-dialog h2 {
-  font-size: 30px;
-  text-align: center;
-}
-
-/* Same width on both sides, so the title stays in the middle */
-.change-top {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
-  align-items: center;
-  margin: -8px -14px 0;
-}
-
-.change-top button {
-  height: 44px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  cursor: pointer;
-}
-
-.change-top button:hover {
-  background: var(--pale-blue);
-}
-
-.change-top path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.change-dialog p {
-  margin: 0;
-  text-align: center;
-}
-
 .change-amount {
   display: flex;
   align-items: center;
@@ -444,6 +384,11 @@
   text-underline-offset: 6px;
 }
 
+/* The parts of the form follow the layout of the box around it */
+.change-form {
+  display: contents;
+}
+
 /* Keeps the buttons in place when a message comes or goes */
 .change-message {
   min-height: 78px;
@@ -457,15 +402,6 @@
   border-radius: 12px;
   background: #fbe4e2;
   color: var(--red);
-}
-
-.change-buttons {
-  display: flex;
-  gap: 12px;
-}
-
-.change-buttons .button {
-  flex: 1;
 }
 
 /* Small laptop: the day buttons go under the title */
@@ -641,23 +577,6 @@
     visibility: hidden;
   }
 
-  /* The change box slides to the bottom, near the thumb */
-  .change-dialog {
-    width: 100%;
-    max-width: none;
-    margin: auto 0 0;
-    padding: 24px 16px 18px;
-    border-radius: 22px 22px 0 0;
-  }
-
-  .change-dialog form {
-    gap: 14px;
-  }
-
-  .change-dialog h2 {
-    font-size: 25px;
-  }
-
   .change-amount {
     gap: 14px;
   }
@@ -673,10 +592,6 @@
 
   .change-amount input {
     height: 66px;
-  }
-
-  .change-buttons {
-    flex-direction: column-reverse;
   }
 }
 

@@ -1,17 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { findMistake } from '../logic/checkStock.js'
+import Dialog from './Dialog.jsx'
 import Note from './Note.jsx'
 
-// <dialog> is part of HTML. showModal() keeps the keyboard inside it, and Escape closes it.
+// The pop-up for the shopkeeper's own amount
 export default function ChangeDialog({ name, when, suggested, amount, onSave, onClose }) {
-  const dialog = useRef(null)
   const [typed, setTyped] = useState(String(amount))
-
-  useEffect(() => {
-    const box = dialog.current
-    box.showModal()
-    return () => box.close()
-  }, [])
 
   const mistake = typed.trim() === '' ? 'Enter how many kg to order.' : findMistake(typed)
   const kg = mistake ? 0 : Number(typed)
@@ -24,18 +18,8 @@ export default function ChangeDialog({ name, when, suggested, amount, onSave, on
   }
 
   return (
-    <dialog ref={dialog} className="change-dialog" aria-labelledby="change-title" onCancel={onClose}>
-      <form onSubmit={submit} noValidate>
-        <div className="change-top">
-          <button type="button" aria-label="Back" onClick={onClose}>
-            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </button>
-          <h2 id="change-title">
-            {name} {when}
-          </h2>
-        </div>
+    <Dialog title={`${name} ${when}`} onClose={onClose}>
+      <form className="change-form" onSubmit={submit} noValidate>
         <div className="change-amount">
           <button type="button" aria-label="1 kg less" onClick={() => setTyped(String(Math.max(kg - 1, 0)))}>
             −
@@ -76,7 +60,7 @@ export default function ChangeDialog({ name, when, suggested, amount, onSave, on
           )}
         </div>
 
-        <div className="change-buttons">
+        <div className="dialog-buttons">
           <button type="button" className="button second" onClick={onClose}>
             Keep {amount} kg
           </button>
@@ -85,6 +69,6 @@ export default function ChangeDialog({ name, when, suggested, amount, onSave, on
           </button>
         </div>
       </form>
-    </dialog>
+    </Dialog>
   )
 }

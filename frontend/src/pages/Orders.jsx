@@ -11,7 +11,7 @@ import './Orders.css'
 // Laptop: the list and the details side by side.
 // Phone: only the list, or only the details when the address holds a vegetable code.
 export default function Orders() {
-  const { day, buyDays, stock, vegetables } = useAppData()
+  const { day, buyDays, stock, vegetables, sent } = useAppData()
   const { code } = useParams()
 
   const chosen = vegetables.find((v) => String(v.code) === code)
@@ -59,7 +59,7 @@ export default function Orders() {
           </ul>
           <div className="list-bottom">
             <Link to="/send" className="button">
-              Check and send order
+              {sent ? 'Check and send again' : 'Check and send order'}
             </Link>
           </div>
         </section>

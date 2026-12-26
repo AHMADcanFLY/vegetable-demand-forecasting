@@ -19,3 +19,17 @@ export function addDays(text, days) {
   const two = (n) => String(n).padStart(2, '0')
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`
 }
+
+// The days an order is for: "Saturday 17 June", "Saturday 17 and Sunday 18 June"
+// or "Saturday 17 to Monday 19 June"
+export function orderDates(today, days) {
+  const dayAndDate = (text) => `${weekday(text)} ${toDate(text).getDate()}`
+  const month = (text) => MONTHS[toDate(text).getMonth()]
+  const first = addDays(today, 1)
+  const last = addDays(today, days)
+
+  const end = `${dayAndDate(last)} ${month(last)}`
+  if (days === 1) return end
+  const start = month(first) === month(last) ? dayAndDate(first) : `${dayAndDate(first)} ${month(first)}`
+  return `${start} ${days === 2 ? 'and' : 'to'} ${end}`
+}

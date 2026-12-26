@@ -4,6 +4,9 @@ import { load, save } from './storage.js'
 
 const AppData = createContext(null)
 
+// "21:05"
+const timeNow = () => new Date().toTimeString().slice(0, 5)
+
 // Any page can call useAppData() to get the forecasts, the stock and the orders
 export const useAppData = () => useContext(AppData)
 
@@ -17,6 +20,8 @@ export function AppDataProvider({ children }) {
 
   // Own amounts, kept for each demo day and number of days: { '2023-06-16, 1 day': { code: 21 } }
   const [allChanges, setAllChanges] = useState(() => load('changes', {}))
+  // The order that was sent on each demo day: { '2023-06-16': { time, buyDays, kg: { code: 23 } } }
+  const [allSent, setAllSent] = useState(() => load('sent', {}))
 
   // Read the forecasts once, when the app opens
   useEffect(() => {
@@ -37,6 +42,7 @@ export function AppDataProvider({ children }) {
   useEffect(() => save('buyDays', buyDays), [buyDays])
   useEffect(() => save('stock', allStock), [allStock])
   useEffect(() => save('changes', allChanges), [allChanges])
+  useEffect(() => save('sent', allSent), [allSent])
 
   const day = days.find((d) => d.today === today) ?? days[0]
   const stock = day && allStock[day.today]
@@ -45,9 +51,14 @@ export function AppDataProvider({ children }) {
   // Worked out again every time the day, the stock, the number of days or an own amount changes
   const vegetables = day ? workOutDay(day, buyDays, stock?.kg, changes) : []
 
+  const sent = day && allSent[day.today]
+  // True when the order is no longer the same as what the supplier got
+  const changedSinceSent =
+    sent !== undefined &&
+    (sent.buyDays !== buyDays || vegetables.some((v) => v.amount !== (sent.kg[v.code] ?? 0)))
+
   function saveStock(kg) {
-    const time = new Date().toTimeString().slice(0, 5)
-    setAllStock({ ...allStock, [day.today]: { kg, time } })
+    setAllStock({ ...allStock, [day.today]: { kg, time: timeNow() } })
   }
 
   // kg is the shopkeeper's own amount. undefined goes back to our suggestion.
@@ -55,6 +66,43 @@ export function AppDataProvider({ children }) {
     setAllChanges({ ...allChanges, [changesKey]: { ...changes, [code]: kg } })
   }
 
-  const value = { status, days, day, setToday, buyDays, setBuyDays, stock, saveStock, vegetables, saveAmount }
+  // All own amounts at once. {} goes back to our suggestions.
+  function saveChanges(newChanges) {
+    setAllChanges({ ...allChanges, [changesKey]: newChanges })
+  }
+
+  // Keeps a copy of the order, so later changes do not change what was sent
+  function markSent() {
+    const ordered = vegetables.filter((v) => v.amount > 0)
+    const kg = Object.fromEntries(ordered.map((v) => [v.code, v.amount]))
+    setAllSent({ ...allSent, [day.today]: { time: timeNow(), buyDays, kg } })
+  }
+
+  // Goes back to the order the supplier already has
+  function restoreSent() {
+    const onSale = vegetables.filter((v) => v.result)
+    const amounts = Object.fromEntries(onSale.map((v) => [v.code, sent.kg[v.code] ?? 0]))
+    setBuyDays(sent.buyDays)
+    setAllChanges({ ...allChanges, [`${day.today}, ${sent.buyDays} day`]: amounts })
+  }
+
+  const value = {
+    status,
+    days,
+    day,
+    setToday,
+    buyDays,
+    setBuyDays,
+    stock,
+    saveStock,
+    vegetables,
+    changes,
+    saveAmount,
+    saveChanges,
+    sent,
+    changedSinceSent,
+    markSent,
+    restoreSent,
+  }
   return <AppData.Provider value={value}>{children}</AppData.Provider>
 }

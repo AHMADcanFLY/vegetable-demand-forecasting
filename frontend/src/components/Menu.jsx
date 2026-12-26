@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import DayPicker from './DayPicker.jsx'
 
 // "short" is the name on the phone, where five buttons share one row
@@ -17,6 +17,9 @@ const PAGES = [
 
 // One menu for both sizes: a top bar on a laptop, a bottom bar on a phone (see styles.css)
 export default function Menu() {
+  // Checking and sending is a part of Orders, so Orders stays marked there
+  const isSending = ['/send', '/sent'].includes(useLocation().pathname)
+
   return (
     <header className="top-bar">
       <Link to="/" className="logo" aria-label="Taza, home">
@@ -24,7 +27,13 @@ export default function Menu() {
       </Link>
       <nav className="menu" aria-label="Main">
         {PAGES.map((page) => (
-          <NavLink key={page.to} to={page.to} className="menu-link">
+          <NavLink
+            key={page.to}
+            to={page.to}
+            className={({ isActive }) =>
+              isActive || (isSending && page.to === '/orders') ? 'menu-link active' : 'menu-link'
+            }
+          >
             <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d={page.icon} />
             </svg>

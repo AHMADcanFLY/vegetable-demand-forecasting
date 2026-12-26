@@ -1,0 +1,96 @@
+/* The white box in the middle of the screen, used for every pop-up */
+.dialog {
+  width: 480px;
+  max-width: 92vw;
+  padding: 32px;
+  border: 0;
+  border-radius: 20px;
+  color: inherit;
+}
+
+.dialog::backdrop {
+  background: rgb(53 24 60 / 60%);
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Same width on both sides, so the title stays in the middle */
+.dialog-top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin: -8px -14px 0;
+}
+
+.dialog-top h2 {
+  font-size: 30px;
+  text-align: center;
+}
+
+.dialog-top button {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+
+.dialog-top button:hover {
+  background: var(--pale-blue);
+}
+
+.dialog-top path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dialog p {
+  margin: 0;
+  text-align: center;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.dialog-buttons .button {
+  flex: 1;
+}
+
+/* On a phone the box slides to the bottom, near the thumb */
+@media (max-width: 1080px) {
+  .dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    padding: 24px 16px 18px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .dialog-content {
+    gap: 14px;
+  }
+
+  .dialog-top h2 {
+    font-size: 25px;
+  }
+
+  .dialog-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-buttons .button {
+    flex: none;
+  }
+}

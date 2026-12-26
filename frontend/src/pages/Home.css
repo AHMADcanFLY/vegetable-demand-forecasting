@@ -40,10 +40,16 @@
   white-space: nowrap;
 }
 
-.welcome p {
+.welcome-info {
   max-width: 460px;
   margin: 0;
   font-size: 22px;
+}
+
+/* The warning keeps its own dark text on yellow */
+.welcome .note {
+  color: var(--aubergine);
+  font-size: 20px;
 }
 
 .welcome-buttons {
@@ -204,6 +210,13 @@
   font-weight: 700;
 }
 
+@media (max-width: 1400px) {
+  .welcome .button {
+    padding: 0 16px;
+    font-size: 20px;
+  }
+}
+
 @media (max-width: 1300px) {
   .welcome-columns {
     gap: 48px;
@@ -215,6 +228,11 @@
 }
 
 @media (max-width: 1080px) {
+  .welcome .note {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+
   .welcome-columns {
     flex-direction: column;
     gap: 16px;
@@ -231,7 +249,7 @@
     line-height: 1.04;
   }
 
-  .welcome p {
+  .welcome-info {
     order: 2;
     max-width: none;
     margin-top: -8px;
