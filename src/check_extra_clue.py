@@ -6,7 +6,7 @@ and it is better in at least 4 of the 5 runs. Run after build_features.py.
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from build_features import CALENDAR, DIARY, ITEM, TO_TEST
+from build_features import CALENDAR, DIARY, ITEM, DROPPED
 from config import RESULTS, ROOT
 from train_models import average_error, load_table
 
@@ -33,7 +33,7 @@ def main():
         days = train["date"].drop_duplicates().sample(frac=0.8, random_state=run)
         some_days = train[train["date"].isin(days)]
         row = {"run": run + 1}
-        for name, clues in {"without": CLUES, "with": CLUES + TO_TEST}.items():
+        for name, clues in {"without": CLUES, "with": CLUES + DROPPED}.items():
             guess = pd.Series(guess_sales(some_days, exam, clues, run), index=exam.index)
             row[f"{name}_clue"] = average_error(guess, exam)
             row[f"{name}_week_after"] = average_error(guess[week_after], exam[week_after])

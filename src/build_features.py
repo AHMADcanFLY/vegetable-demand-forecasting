@@ -6,7 +6,7 @@ from config import CLEAN, FAR_AWAY, FEATURES, NEW_YEAR, OTHER_FESTIVALS, ROOT, T
 DIARY = ["sold_yesterday", "sold_last_week", "avg_7_days", "avg_4_weekdays", "last_price", "last_cost"]
 CALENDAR = ["weekday", "is_weekend", "month", "days_to_new_year", "days_to_festival"]
 ITEM = ["item_code", "category"]
-TO_TEST = ["days_since_new_year"]
+DROPPED = ["days_since_new_year"]
 
 
 def add_diary_clues(daily):
@@ -58,7 +58,7 @@ def build(daily):
     daily = add_part(add_calendar_clues(add_diary_clues(daily)))
     usable = daily[daily["status"].isin(["sold", "zero_sales"])]
     usable = usable.rename(columns={"qty_kg_capped": "target", "qty_kg": "really_sold"})
-    columns = ["date", "item_name", "unit", "in_app", "part"] + ITEM + CALENDAR + TO_TEST + DIARY + ["target", "really_sold"]
+    columns = ["date", "item_name", "unit", "in_app", "part"] + ITEM + CALENDAR + DROPPED + DIARY + ["target", "really_sold"]
     usable[DIARY + ["target", "really_sold"]] = usable[DIARY + ["target", "really_sold"]].round(3)
     return usable[columns].reset_index(drop=True)
 
@@ -70,7 +70,7 @@ def main():
     path = FEATURES / "features.csv"
     table.to_csv(path, index=False)
 
-    print(f"Clues:  {len(DIARY)} diary + {len(CALENDAR)} calendar + {len(ITEM)} item + {len(TO_TEST)} to be tested = {len(DIARY + CALENDAR + ITEM + TO_TEST)}")
+    print(f"Clues:  {len(DIARY)} diary + {len(CALENDAR)} calendar + {len(ITEM)} item + {len(DROPPED)} tested and not used = {len(DIARY + CALENDAR + ITEM + DROPPED)}")
     print(f"Rows:   {len(table):,}")
     for part in ["train", "validation", "test", "unusual"]:
         print(f"  {part:<12}{(table['part'] == part).sum():>7,}")
@@ -79,7 +79,7 @@ def main():
         print(f"  {name:<18}{share:.1%}")
     print("\nExample, broccoli:")
     example = table[(table["item_name"] == "Broccoli") & (table["date"] == "2021-05-15")]
-    print(example[CALENDAR + TO_TEST + DIARY + ["target"]].T.to_string(header=False))
+    print(example[CALENDAR + DROPPED + DIARY + ["target"]].T.to_string(header=False))
     print(f"\nSaved in {path.relative_to(ROOT)}")
 
 

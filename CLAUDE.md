@@ -16,7 +16,9 @@ Kaggle "Supermarket Sales Data": one supermarket in China, 1 July 2020 to 30 Jun
 
 ## Done
 - Data Science report for Mam Tayabah in `reports/Data_Science_Report.docx` and `.md`
-- Full documentation of the Data Science part, with how to rebuild it, in `docs/Project_Documentation.docx` and `.md`
+- Machine Learning report for Mam Natasha in `reports/Machine_Learning_Report.docx` and `.md`
+- Full documentation of the Data Science and ML parts, with how to rebuild them, in `docs/Project_Documentation.docx` and `.md`
+- ML part: training, model choice, final test, order amount and forecasts for the app. Charts in `results/charts/models/` and `results/charts/diagrams/`.
 - Cleaning in `src/clean_data.py`, with rules in `src/config.py`. It also saves 6 before and after charts to `results/charts/cleaning/`, made by `src/cleaning_charts.py`. Output: `data/clean/clean_daily_sales.csv`, 51,465 item-days for 47 items, 30,232 usable (`status` is `sold` or `zero_sales`). Our 8 app vegetables have 7,259 of the usable rows.
 - Exploration in `notebooks/01_explore_data.ipynb`
 - Pattern charts in `src/pattern_charts.py`: 6 charts in `results/charts/patterns/`, key numbers in `results/pattern_results.csv`
@@ -28,7 +30,7 @@ Kaggle "Supermarket Sales Data": one supermarket in China, 1 July 2020 to 30 Jun
 - Yesterday's sales are the strongest clue from the past, and the same day last week also helps
 - Price has only a small effect
 - Mid-Autumn, National Day and Dragon Boat sell about 1.6 to 1.7 times normal on the day
-- Sales also stay above normal for about a week after New Year. `days_since_new_year` was added to test this.
+- Sales also stay above normal for about a week after New Year. `days_since_new_year` was tested for this and not used.
 - Late November 2022 is abnormal and the cause is unknown
 
 ## Season groups (discovery only, not a model feature)
@@ -55,7 +57,6 @@ Kaggle "Supermarket Sales Data": one supermarket in China, 1 July 2020 to 30 Jun
 - Train one model on all 47 items sold on at least 365 days, with the item as a feature. Score it and show it in the app only for the 8 `in_app` vegetables.
 - Why 47: it uses 681,080 sales (78% of the file) instead of 29%. A quick validation test gave MAE 4.29 kg with 47 items, 4.36 with 8, 4.47 with 89 and 4.50 with 159, so adding rarely sold items did not help. These are not final scores.
 - Never create fake rows to make the data look bigger.
-- Order = forecast + safety extra - stock left, adjusted for loss rate and shelf life. Shelf life is our own stated assumption.
 
 ## Data Science checklist
 1. Collect data: done
@@ -73,21 +74,46 @@ Kaggle "Supermarket Sales Data": one supermarket in China, 1 July 2020 to 30 Jun
 ## Features (built in `src/build_features.py`, saved to `data/features/features.csv`)
 - Diary: `sold_yesterday`, `sold_last_week`, `avg_7_days`, `avg_4_weekdays` (Ahmad's idea: last 4 same weekdays), `last_price`, `last_cost`
 - Calendar: `weekday`, `is_weekend`, `month`, `days_to_new_year`, `days_to_festival` (Mid-Autumn, National Day, Dragon Boat). Countdowns above 15 are written as 15.
-- To be tested: `days_since_new_year`. Sales stay about 1.6 to 2.6 times normal for a week after New Year. Train with and without it, compare validation MAE, and remove it if it does not clearly help.
+- Tested and not used: `days_since_new_year`. In `src/check_extra_clue.py` the error fell by only 0.08 kg and it was better in 3 of 5 runs, so it failed our rule. The column stays in the file so the test can be repeated.
 - Item: `item_code`, `category`
 - `target` is sales with huge single sales limited. `really_sold` is the original, used for scoring.
 - `part` is train (25,362 rows), validation (2,268), test (2,329) or unusual (273). Unusual is 19 November to 5 December 2022 and is never used for training.
-- Past values come from calendar days, so a day the item was not stocked stays empty. Linear Regression and possibly Random Forest need these filled at training time.
+- Past values come from calendar days, so a day the item was not stocked stays empty. Linear Regression, Random Forest and the neural network get the item's training average instead.
 - Leakage test passed: changing sales on or after a day changes none of that day's clues.
 - Only 2 New Years are in the training data, so the size of that rush is uncertain. The app should show a warning near festivals.
 
 ## Models
-1. Baseline: same weekday last week
-2. Linear Regression
-3. Random Forest (drop first if time is short)
-4. Gradient Boosting
+Final model: **LightGBM** with 13 clues, in `src/train_models.py`. It learns to reduce the MAE (300 trees, learning rate 0.05, seed 42).
 
-No deep learning: about 30,000 rows, little time, and hard to explain.
+| Model | Validation MAE | Test MAE |
+|---|---|---|
+| Same day last week | 7.74 | 4.91 |
+| 7-day average (score to beat) | 6.14 | 4.18 |
+| Linear Regression | 4.93 | |
+| Neural network | 4.78 | |
+| Random Forest (overfits: 2.07 on training) | 4.61 | |
+| Gradient Boosting (first choice) | 4.32 | 3.62 |
+| XGBoost | 4.25 | |
+| **LightGBM (final)** | **4.17** | **3.52** |
+| CatBoost | 4.13 | |
+
+- Rule for every change: the average of 5 runs on 80% of the training days must fall by at least 0.10 kg and be better in at least 4 runs.
+- LightGBM passed it (4.22 against 4.37, 4 of 5 runs). CatBoost is practically equal (4.25), but LightGBM has the lowest average and is a much smaller library.
+- The test was opened twice, once for each chosen model. We switched before seeing the LightGBM test score. Always say this openly.
+- The model is fixed. Never change it because of the test score.
+- On all 38 items on sale in the test period it is 15% better than the 7-day average, against 16% on our 8.
+- MAE is the main measure, with RMSE and R2. Accuracy, precision, recall and F1 are only for the extra question "is it a busy day?" (`src/evaluate_models.py`).
+- Weak spots: weekends, sudden peaks (Saturday 17 June 2023), and the days around 1 May. Labour Day is not in our festival list. We found this in the test days, so it is future work and was not added.
+
+## Order amount (`src/order_logic.py`)
+`order = forecast x (1 + safety extra) / (1 - loss rate) - stock left`, never below 0
+
+- Safety extra per vegetable, from the model's mistakes in 5 quarters, so that there is enough in 8 of 10 cases: Zhuyecai 54%, Amaranth 50%, Huangbaicai 47%, Shanghaiqing 46%, Eggplant 41%, Lotus Root 39%, Green Pepper 31%, Broccoli 30%
+- On the test days there was enough in 82% of the cases, against 49% with the forecast only.
+- Shelf life is not used, because the data does not have it.
+
+## Forecasts for the app (`src/make_forecasts.py`)
+Writes `results/forecasts.json`, and a copy to `frontend/public/` if that folder exists. Four demo days, each with a forecast for the next day: 13 June 2023 (normal), 16 June (weekend coming), 18 June (weekend ending), 21 June (Dragon Boat tomorrow). For each vegetable: `on_sale`, `forecast_kg`, `extra_share`, `loss_rate_pct`, `reason`, `history` (14 days), `really_sold_kg`. The app calculates the order, because only the shopkeeper knows the stock left. The reasons are simple rules, not ML.
 
 ## Fair testing
 Never shuffle. Split by date:
@@ -96,21 +122,17 @@ Never shuffle. Split by date:
 |---|---|---|
 | Train | up to 31 Dec 2022 | models learn |
 | Validation | 1 Jan to 31 Mar 2023 | choose the best model |
-| Test | 1 Apr to 30 Jun 2023 | final score, used once |
+| Test | 1 Apr to 30 Jun 2023 | final score, opened twice, see Models |
 
 - Train on `qty_kg_capped`, measure against `qty_kg`.
 - Score with MAE in kg, overall and per vegetable, on the same `in_app` rows for every model.
-- If no model beats the baseline, report that honestly.
 - Huangbaicai has only 34 usable days in the test period, so its score is less reliable.
 
 ## Files still to make
 | File | Job |
 |---|---|
-| `src/train_models.py` | trains, compares, writes `results/model_scores.csv` and charts |
-| `src/order_logic.py` | turns a forecast into an order amount |
-| `src/make_forecasts.py` | writes `frontend/public/forecasts.json` |
 | `frontend/` | React app |
-| `reports/` | ML and HCI report for Mam Natasha, usability test notes |
+| `reports/` | HCI report for Mam Natasha, usability test notes |
 
 ## The app
 - React, no backend. It reads `forecasts.json`.
@@ -127,7 +149,7 @@ Never shuffle. Split by date:
 - Ahmad can explain every step himself
 
 ## Start here
-The Data Science part is done. Next: explain and build `src/train_models.py`. Do not write code until Ahmad says so.
+The Data Science and ML parts are done. Next: agree on the app design, then build the React app in `frontend/`. Do not write code until Ahmad says so.
 
 ## Commands
 ```
@@ -138,4 +160,13 @@ python src/season_groups.py
 python src/check_gap_rule.py
 python src/check_weekends.py
 python src/build_features.py
+python src/check_extra_clue.py
+python src/train_models.py
+python src/try_more_models.py
+python src/evaluate_models.py
+python src/final_test.py
+python src/order_logic.py
+python src/model_charts.py
+python src/diagrams.py
+python src/make_forecasts.py
 ```

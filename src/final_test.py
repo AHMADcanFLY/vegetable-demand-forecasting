@@ -14,6 +14,23 @@ CHOSEN = "LightGBM"
 FIRST_CHOICE = "Gradient Boosting"
 
 
+def all_items(table, learn):
+    """The same final model on every item on sale in the test period. For information only."""
+    test = table[table["part"] == "test"]
+    model = make_models()[CHOSEN].fit(prepare(CHOSEN, learn, learn), learn["target"])
+    guess = pd.Series(model.predict(prepare(CHOSEN, test, learn)).clip(min=0), index=test.index)
+    simple = fill_empty(test, learn)["avg_7_days"]
+    groups = {"Our 8 vegetables": test["in_app"] == 1, "The other items": test["in_app"] == 0, "All items": test["in_app"] >= 0}
+    rows = []
+    for name, chosen in groups.items():
+        part = test[chosen]
+        ours, base = average_error(guess[chosen], part), average_error(simple[chosen], part)
+        rows.append({"group": name, "items": part["item_code"].nunique(), "rows": len(part), "model_error": round(ours, 2),
+                     "baseline_error": round(base, 2), "better_by": f"{1 - ours / base:.0%}",
+                     "share_of_sales": f"{ours / part['really_sold'].mean():.0%}"})
+    return pd.DataFrame(rows)
+
+
 def main():
     table = load_table()
     learn = table[table["part"].isin(["train", "validation"])]
@@ -46,7 +63,10 @@ def main():
     print(f"These vegetables sold {test['really_sold'].mean():.1f} kg a day on average\n")
     print(scores.round(2).to_string(index=False))
     print("\n" + by_item.round(2).to_string())
-    print(f"\nSaved 3 files in {RESULTS.relative_to(ROOT)}")
+    every_item = all_items(table, learn)
+    every_item.to_csv(RESULTS / "final_scores_all_items.csv", index=False)
+    print("\nFor information, all items on sale (kg and packs together):\n" + every_item.to_string(index=False))
+    print(f"\nSaved 4 files in {RESULTS.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

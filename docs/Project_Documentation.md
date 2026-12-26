@@ -1,8 +1,8 @@
-# Data Science Part: How It Was Built and How to Rebuild It
+# Data Science and Machine Learning: How It Was Built and How to Rebuild It
 
 **Project:** Inventory Demand Forecasting for Fresh Items  
 **Group:** 24-CS-405 and 448  
-**Covers:** from choosing the dataset to the weekend test. The models and the app come later.
+**Covers:** from choosing the dataset to the forecasts for the app. The app itself comes later.
 
 ## Contents
 
@@ -17,17 +17,23 @@
 - [9. The three checks](#9-the-three-checks)
 - [10. The clues (features)](#10-the-clues-features)
 - [11. No looking into the future](#11-no-looking-into-the-future)
-- [12. Mistakes we made](#12-mistakes-we-made)
-- [13. If something fails](#13-if-something-fails)
-- [14. Limits and next steps](#14-limits-and-next-steps)
+- [12. Baselines and evaluation](#12-baselines-and-evaluation)
+- [13. Training the models](#13-training-the-models)
+- [14. Choosing the model](#14-choosing-the-model)
+- [15. The final test](#15-the-final-test)
+- [16. The order amount](#16-the-order-amount)
+- [17. The file for the app](#17-the-file-for-the-app)
+- [18. Mistakes we made](#18-mistakes-we-made)
+- [19. If something fails](#19-if-something-fails)
+- [20. Limits and next steps](#20-limits-and-next-steps)
 
 ## 1. Start here
 
-This document explains everything we did in the Data Science part, why we did it, and how to get the same results. It is written for someone who has never seen the project.
+This document explains everything we did in the Data Science and Machine Learning parts, why we did it, and how to get the same results. It is written for someone who has never seen the project.
 
 **The goal of the project:** predict how much of each fresh vegetable a shop will sell tomorrow, so that it can order the right amount and waste less.
 
-**What this part produces:** a clean daily sales table, 14 charts, 4 result tables, and a table of clues that is ready for the models.
+**What these parts produce:** a clean daily sales table, a table of clues, a tested forecasting model, an order formula, and one file with forecasts for the app.
 
 ### The path of the data
 
@@ -39,6 +45,14 @@ This document explains everything we did in the Data Science part, why we did it
 | 4. Test the gap rule | `check_gap_rule.py` | `results/gap_rule_check.csv` |
 | 5. Test weekends | `check_weekends.py` | 1 chart and `results/weekend_check.csv` |
 | 6. Build clues | `build_features.py` | `data/features/features.csv` |
+| 7. Test the extra clue | `check_extra_clue.py` | `results/extra_clue_check.csv` |
+| 8. Train | `train_models.py` | `results/model_scores.csv` |
+| 9. Try newer models | `try_more_models.py` | `results/more_models_check.csv` |
+| 10. Evaluate all | `evaluate_models.py` | `results/model_evaluation.csv` |
+| 11. Final test | `final_test.py` | 3 score tables and `results/test_forecasts.csv` |
+| 12. Order amount | `order_logic.py` | `safety_extra.csv` and `order_check.csv` |
+| 13. Charts | `model_charts.py`, `diagrams.py` | 8 charts, 2 diagrams and `clue_importance.csv` |
+| 14. File for the app | `make_forecasts.py` | `results/forecasts.json` |
 
 ### Words used in this document
 
@@ -66,6 +80,8 @@ This document explains everything we did in the Data Science part, why we did it
 | numpy | 2.5.3 | Fast number work |
 | matplotlib | 3.11.2 | Charts |
 | scikit-learn | 1.9.1 | K-means and the test model |
+| lightgbm | 4.7.0 | The final model |
+| catboost, xgboost | 1.2.10, 3.5.0 | The comparison only |
 | jupyter | 1.1.1 | The exploration notebook only |
 
 ### Steps
@@ -83,6 +99,15 @@ python src/season_groups.py
 python src/check_gap_rule.py
 python src/check_weekends.py
 python src/build_features.py
+python src/check_extra_clue.py
+python src/train_models.py
+python src/try_more_models.py
+python src/evaluate_models.py
+python src/final_test.py
+python src/order_logic.py
+python src/model_charts.py
+python src/diagrams.py
+python src/make_forecasts.py
 ```
 
 `clean_data.py` must run first, because every other script needs its output or its functions. The scripts do not change the raw files, and you can run them again at any time.
@@ -103,9 +128,11 @@ python src/build_features.py
 Ready for the model: 30,232 item-days
 ```
 
-`build_features.py` should print 14 clues, 30,232 rows, and these parts: train 25,362, validation 2,268, test 2,329, unusual 273.
+`build_features.py` should print 14 clues (13 used and 1 tested and not used), 30,232 rows, and these parts: train 25,362, validation 2,268, test 2,329, unusual 273.
 
-The errors from `check_gap_rule.py` may differ by about 0.02 kg between computers. All other results should be the same.
+The errors from `check_gap_rule.py` may differ by about 0.02 kg between computers. The model scores may also differ by a few hundredths. All other results should be the same.
+
+`final_test.py` should print a test error of 3.52 kg for LightGBM, and `order_logic.py` should print 82% for the forecast with the safety extra.
 
 ## 3. The folder
 
@@ -117,10 +144,12 @@ project folder
 |   |-- features     features.csv
 |-- src              all code
 |-- notebooks        01_explore_data.ipynb, our first look at the data
-|-- results          4 result tables
+|-- results          result tables and forecasts.json
 |   |-- charts
 |       |-- cleaning 6 charts
 |       |-- patterns 8 charts
+|       |-- models   8 charts
+|       |-- diagrams 2 diagrams
 |-- reports          reports
 |-- docs             this document
 |-- requirements.txt library versions
@@ -501,7 +530,7 @@ The test shows that the effect is real. It does not show why it happens.
 | `month` | 1 to 12 |
 | `days_to_new_year` | Days until the next Chinese New Year |
 | `days_to_festival` | Days until the next Mid-Autumn, National Day or Dragon Boat |
-| `days_since_new_year` | Days since the last New Year. **To be tested:** keep it only if it clearly lowers the validation error. |
+| `days_since_new_year` | Days since the last New Year. **Tested and not used,** see section 14. |
 
 Any festival distance above 15 is written as 15, which means far away. Without this limit, the model could mistake a large number for a hidden season.
 
@@ -549,8 +578,12 @@ We prevent it in three ways:
 | --- | --- | --- | --- |
 | `train` | 1 July 2020 to 31 December 2022 | 25,362 | Models learn |
 | `validation` | 1 January to 31 March 2023 | 2,268 | Choose the best model |
-| `test` | 1 April to 30 June 2023 | 2,329 | Final score, used once |
+| `test` | 1 April to 30 June 2023 | 2,329 | Final score |
 | `unusual` | 19 November to 5 December 2022 | 273 | Not used |
+
+![Figure 15: How the raw data is divided, from single sales to the final parts.](../results/charts/diagrams/2_data_division.png)
+
+*Figure 15: How the raw data is divided, from single sales to the final parts.*
 
 ### The leakage test
 
@@ -562,10 +595,10 @@ To repeat it, save this as `leak.py` in the main project folder and run `python 
 import sys
 sys.path.insert(0, "src")
 import pandas as pd
-from build_features import CALENDAR, DIARY, TO_TEST, build
+from build_features import CALENDAR, DIARY, DROPPED, build
 
 daily = pd.read_csv("data/clean/clean_daily_sales.csv", parse_dates=["date"])
-clues = DIARY + CALENDAR + TO_TEST
+clues = DIARY + CALENDAR + DROPPED
 before = build(daily)
 for day in ["2021-02-10", "2021-08-15", "2022-06-03", "2023-01-20", "2023-05-01"]:
     fake = daily.copy()
@@ -584,7 +617,169 @@ for day in ["2021-02-10", "2021-08-15", "2022-06-03", "2023-01-20", "2023-05-01"
 
 Some cleaning rules look at the full three years: the choice of 47 items, the normal maximum of each item, and the length of a gap. A gap can only be measured after it ends. In a real shop, the owner knows whether an item is on the shelf, so this would not be a problem there.
 
-## 12. Mistakes we made
+## 12. Baselines and evaluation
+
+From here on, the documentation covers the machine learning part. The Machine Learning report explains the results with more charts. This part explains how to repeat them.
+
+### How a model is scored
+
+- **Main measure:** MAE, the average size of the mistake in kg. We also report RMSE and R².
+- **Scored on:** the 8 app vegetables only. On the validation days, this is 571 rows.
+- **Compared with:** `really_sold`, although the models learn from `target`.
+- **Negative forecasts** are changed to 0.
+- **Empty past clues** are filled with the item's average from the training part. Gradient Boosting, LightGBM, CatBoost and XGBoost handle empty values themselves.
+
+### The two baselines
+
+| Baseline | Validation error | Test error |
+| --- | --- | --- |
+| Same day last week | 7.74 kg | 4.91 kg |
+| **7-day average** | **6.14 kg** | **4.18 kg** |
+
+The 7-day average is the score to beat. We first planned only the first baseline. We added the second one because a stronger opponent makes a fairer test.
+
+### Accuracy, precision, recall and F1
+
+These measures are for yes/no questions, so they are not our main result. `src/evaluate_models.py` uses them for one question: will it be a busy day? Busy means that the vegetable sells more than its average day in the training part. Only 20% of the validation rows are busy, so a model that always says no would already have an accuracy of 80%.
+
+## 13. Training the models
+
+| Model | Settings |
+| --- | --- |
+| Linear Regression | Item, category, weekday and month as yes/no columns |
+| Random Forest | 300 trees, item and category as yes/no columns |
+| Gradient Boosting | `HistGradientBoostingRegressor` from scikit-learn with normal settings |
+| LightGBM | Learns to reduce the MAE, 300 trees, learning rate 0.05 |
+| CatBoost | Learns to reduce the MAE, 600 trees, learning rate 0.08 |
+| XGBoost | Learns to reduce the MAE, 400 trees, learning rate 0.05, depth 6 |
+| Neural network | Two layers (64 and 32), learns the logarithm of the sales |
+
+The first four are in `src/train_models.py`, the others in `src/try_more_models.py`. The random seed is 42, so every run gives the same result. The settings of the newer models were chosen by trying a few by hand on the validation days.
+
+### Expected results
+
+`src/evaluate_models.py` should print these numbers for the validation days:
+
+| Model | MAE | RMSE | R² | MAE on training | F1 |
+| --- | --- | --- | --- | --- | --- |
+| Same day last week | 7.74 | 14.68 | 0.20 | 8.21 | 0.44 |
+| 7-day average | 6.14 | 11.24 | 0.53 | 6.75 | 0.49 |
+| Linear Regression | 4.93 | 8.78 | 0.71 | 5.84 | 0.63 |
+| Neural network | 4.78 | 8.59 | 0.73 | 5.51 | 0.56 |
+| Random Forest | 4.61 | 7.86 | 0.77 | 2.07 | 0.66 |
+| Gradient Boosting | 4.32 | 7.18 | 0.81 | 4.97 | 0.70 |
+| XGBoost | 4.25 | 7.46 | 0.79 | 4.80 | 0.65 |
+| **LightGBM** | **4.17** | **7.08** | **0.81** | **4.80** | **0.66** |
+| CatBoost | 4.13 | 6.71 | 0.83 | 4.70 | 0.69 |
+
+![Figure 16: Average error of every model on the validation days.](../results/charts/models/1_model_errors.png)
+
+*Figure 16: Average error of every model on the validation days.*
+
+Random Forest shows **overfitting**: 2.07 kg on the training days, but 4.61 kg on new days.
+
+## 14. Choosing the model
+
+### Our rule for every change
+
+We train 5 times, each time on a random 80% of the training days. A change is accepted only if the average error falls by at least **0.10 kg** and the result is better in at least **4 of 5 runs**. We set this rule before the first test that used it.
+
+### The extra clue: check_extra_clue.py
+
+We tested `days_since_new_year` as a 14th clue with Gradient Boosting. The error fell from 4.37 to 4.29 kg (0.08 kg), and it was better in 3 of 5 runs. **It failed the rule, so it is not used.** The column is still in `features.csv`, so that the test can be repeated.
+
+### Newer models: try_more_models.py
+
+| Model | Average | Best run | Worst run | Better than Gradient Boosting |
+| --- | --- | --- | --- | --- |
+| **LightGBM** | **4.22 kg** | **4.08** | **4.28** | **4 of 5** |
+| CatBoost | 4.25 kg | 4.14 | 4.35 | 4 of 5 |
+| XGBoost | 4.30 kg | 4.25 | 4.36 | 4 of 5 |
+| Gradient Boosting | 4.37 kg | 4.17 | 4.50 | - |
+| Neural network | 4.79 kg | 4.60 | 4.97 | 0 of 5 |
+
+LightGBM passed the rule and became our model. It was also better in all four quarters of 2022 (5.64 against 5.79 kg on average), in a separate quick test whose script was not kept. CatBoost is practically equal. We chose LightGBM because it has the lowest average here and is a much smaller library.
+
+### Which clues matter: model_charts.py
+
+![Figure 17: How much the error grows when one clue is shuffled.](../results/charts/models/6_clue_importance.png)
+
+*Figure 17: How much the error grows when one clue is shuffled.*
+
+The clues that show 0 are not proven useless. No Mid-Autumn, National Day or Dragon Boat falls between January and March, and the 7-day average already contains the season.
+
+## 15. The final test
+
+`src/final_test.py` trains the chosen model on the training and validation rows together (27,630) and scores it on the 671 test rows of our 8 vegetables.
+
+| Model | Error | Share of sales | Better than 4.18 |
+| --- | --- | --- | --- |
+| Same day last week | 4.91 kg | 41% | No |
+| 7-day average | 4.18 kg | 35% | - |
+| Gradient Boosting (first choice) | 3.62 kg | 30% | 13% |
+| **LightGBM (final)** | **3.52 kg** | **30%** | **16%** |
+
+**The test part was opened twice.** The first time was with Gradient Boosting. We then found on the validation days that LightGBM was better, and decided to switch before looking at its test score. Always report this.
+
+On all 38 items that were on sale in these months, the error is 3.75 against 4.39 kg, which is 15% better. The model is therefore not limited to our 8 vegetables.
+
+![Figure 18: Forecast and real sales on the test days.](../results/charts/models/4_forecast_and_sales.png)
+
+*Figure 18: Forecast and real sales on the test days.*
+
+**Where it is weak:** weekends (4.71 kg against 3.04 kg on weekdays), sudden peaks such as 17 June 2023, and the days around 1 May. Labour Day is not in our festival list. We found this by looking at the test days, so we did not add it. It is a good first improvement for a new version.
+
+## 16. The order amount
+
+```
+order = forecast x (1 + safety extra) / (1 - loss rate) - stock left
+```
+
+The order is never below 0. The function is `order_amount()` in `src/order_logic.py`.
+
+### How the safety extra is calculated
+
+1. Predict each quarter from January 2022 to March 2023 with a model that learned only from the days before it.
+2. Calculate how much was missing, as a share of the forecast.
+3. For each vegetable, take the extra that would have been enough in 8 of 10 cases (`ENOUGH_DAYS`).
+
+| Vegetable | Safety extra | Loss rate | Enough on the test days |
+| --- | --- | --- | --- |
+| Zhuyecai | 54% | 13.6% | 80% |
+| Amaranth | 50% | 18.5% | 88% |
+| Huangbaicai (2) | 47% | 15.6% | 82% |
+| Shanghaiqing | 46% | 14.4% | 74% |
+| Eggplant (2) | 41% | 6.1% | 74% |
+| Net Lotus Root (1) | 39% | 5.5% | 70% |
+| Wuhu Green Pepper (1) | 31% | 5.7% | 92% |
+| Broccoli | 30% | 9.3% | 92% |
+
+Overall, there was enough on 82% of the test rows, compared with 49% for the forecast alone. The stock left over grew from 1.58 to 4.73 kg on average. The loss correction is not included in this check, because the data has no daily waste.
+
+We use a percentage and not a fixed number of kg, because sales change with the season. In a comparison, both gave almost the same result.
+
+## 17. The file for the app
+
+`src/make_forecasts.py` saves `results/forecasts.json`. If the folder `frontend/public/` exists, it saves a copy there. The app has no Python. It reads this file and calculates the order itself, because only the shopkeeper knows the stock left.
+
+| Today | Case | Forecast is for |
+| --- | --- | --- |
+| 13 June 2023 | Normal day | Wednesday 14 June |
+| 16 June 2023 | Weekend coming | Saturday 17 June |
+| 18 June 2023 | Weekend ending | Monday 19 June |
+| 21 June 2023 | Festival tomorrow | Thursday 22 June, Dragon Boat |
+
+| Field of each vegetable | Meaning |
+| --- | --- |
+| `on_sale` | False if it was not sold in the last 3 days. Then there is no forecast. |
+| `forecast_kg` | Expected sales tomorrow |
+| `extra_share` | Safety extra, 0.3 means 30% |
+| `loss_rate_pct` | Loss rate in percent |
+| `reason` | A short sentence made by simple rules, not by the model |
+| `history` | Sales of the last 14 days |
+| `really_sold_kg` | What was really sold the next day, for the demo |
+
+## 18. Mistakes we made
 
 We write these down so that nobody has to repeat them.
 
@@ -596,8 +791,11 @@ We write these down so that nobody has to repeat them.
 | The first weekend check said weekends sell 43% **less** | It disagreed with our chart | A calculation used true/false values instead of numbers. Fixed, and it now matches the chart. |
 | We planned a clue that marks late November 2022 | We asked whether the shop could have known it in advance. It could not. | Left those days out of training instead |
 | Our first charts showed only one example item | They did not prove anything about the full data | Replaced them with charts of all the data |
+| The first training took minutes instead of seconds | We stopped it and looked for the reason | The label columns were stored in a format that is slow for trees. Changed to normal columns. |
+| We used only one, weaker baseline in our first plan | The 7-day average alone was better on the training rows | Used both baselines |
+| We chose Gradient Boosting before trying newer models, so the test was opened twice | We tried more models after the first test | Switched before seeing the new test score, and we report both scores |
 
-## 13. If something fails
+## 19. If something fails
 
 | Problem | What to do |
 | --- | --- |
@@ -606,6 +804,7 @@ We write these down so that nobody has to repeat them.
 | `ModuleNotFoundError` | Run `pip install -r requirements.txt` again |
 | `can't open file` | Open the terminal in the main project folder |
 | `out of memory` | Close other programs. If needed, lower `chunksize` in `load_sales()`. |
+| `FileNotFoundError` for a file in `results/` | Run the scripts in the order of section 2 |
 | `PermissionError` | Close the CSV in Excel, then run the script again |
 | Different totals | Check that `annex2.csv` is 51,794,172 bytes and `config.py` was not changed |
 
@@ -618,11 +817,13 @@ We write these down so that nobody has to repeat them.
 5. Change the dates that divide the data, and remove `UNUSUAL_DAYS` or set your own.
 6. Study the patterns again. Do not assume that our results are true for another shop.
 
-## 14. Limits and next steps
+## 20. Limits and next steps
 
 - We cannot see sell-outs, so real demand may be higher than recorded sales.
 - The 3-day rule is an assumption, and the data is from one shop in China.
 - Only two Chinese New Years are in the training part.
-- Huangbaicai (2) has only 34 usable test days, so its score will be less reliable.
+- The test part was opened twice.
+- Lotus root, eggplant and Shanghaiqing had enough stock on only 70% to 74% of the test days.
+- Huangbaicai (2) has only 34 usable test days, so its score is less reliable.
 
-**Next:** train models, compare them with the baseline, and suggest order amounts.
+**Next:** build the React app that reads `forecasts.json`, and test it with real users.

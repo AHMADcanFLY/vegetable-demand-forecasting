@@ -205,29 +205,34 @@ We used k-means clustering to put items with a similar yearly shape together. It
 
 ## 8. Feature Engineering
 
-A feature is a clue that the model receives. We turned the patterns above into 14 features:
+A feature is a clue that the model receives. We turned the patterns above into 13 features:
 
 | Group | Features |
 | --- | --- |
 | Past sales | Yesterday, same day last week, 7-day average, average of the last 4 same weekdays |
 | Price | Last selling price, last buying price |
 | Calendar | Weekday, weekend or not, month |
-| Festivals | Days until New Year, days until the next festival, days since New Year (still to be tested) |
+| Festivals | Days until New Year, days until the next festival |
 | Item | Item code, category |
 
 We divided the data by time and did not mix the days. A model is therefore always checked on days that come after the days it learned from:
+
+![Figure 10: How the raw data is divided, from single sales to the final parts.](../results/charts/diagrams/2_data_division.png)
+
+*Figure 10: How the raw data is divided, from single sales to the final parts.*
 
 | Part | Dates | Rows | Use |
 | --- | --- | --- | --- |
 | Training | Up to 31 December 2022 | 25,362 | The model learns |
 | Validation | January to March 2023 | 2,268 | Choose the best model |
-| Test | April to June 2023 | 2,329 | Final score, used once |
+| Test | April to June 2023 | 2,329 | Final score |
 | Left out | 19 Nov to 5 Dec 2022 | 273 | Not used |
 
 ### Problems and Solutions
 
 | Problem | Solution |
 | --- | --- |
+| A 14th feature, the days since New Year, was meant to show that sales stay high after the festival. | Tested it with a model. The error fell by only 0.08 kg, less than the 0.10 kg we had required, so we did not use it. |
 | Our 8 vegetables gave only 7,259 rows. | Let the models learn from all 47 items, which gives 30,232 rows. |
 | A feature could show the model the future by mistake. | Used only what the shop knows before the day begins. To test this, we changed all later sales and prices on 5 dates, and no feature changed. |
 | We planned a feature that marks late November 2022, but no shop could know it in advance. | Removed the feature and left those days out of training. |
@@ -241,6 +246,6 @@ We divided the data by time and did not mix the days. A model is therefore alway
 
 ## 10. Conclusion
 
-We started with 878,503 raw records and ended with a clean daily table, a clear picture of how demand behaves, and 14 features for the models. The strongest patterns are recent sales, weekends, seasons and festivals. We tested the weekend effect and our main cleaning assumption instead of trusting them.
+We started with 878,503 raw records and ended with a clean daily table, a clear picture of how demand behaves, and 13 features for the models. The strongest patterns are recent sales, weekends, seasons and festivals. We tested the weekend effect and our main cleaning assumption instead of trusting them.
 
-In the next part, we will train forecasting models and compare them with a simple guess: the sales of the same weekday last week.
+In the next part, the Machine Learning report uses these features to train forecasting models and compares them with simple guesses.
