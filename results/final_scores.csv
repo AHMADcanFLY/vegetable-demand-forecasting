@@ -1,0 +1,4 @@
+model,test_error_kg,share_of_sales
+Same day last week,4.91,41%
+7-day average,4.18,35%
+Gradient Boosting,3.62,30%
