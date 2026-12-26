@@ -51,8 +51,9 @@ This document explains everything we did in the Data Science and Machine Learnin
 | 10. Evaluate all | `evaluate_models.py` | `results/model_evaluation.csv` |
 | 11. Final test | `final_test.py` | 3 score tables and `results/test_forecasts.csv` |
 | 12. Order amount | `order_logic.py` | `safety_extra.csv` and `order_check.csv` |
-| 13. Charts | `model_charts.py`, `diagrams.py` | 8 charts, 2 diagrams and `clue_importance.csv` |
-| 14. File for the app | `make_forecasts.py` | `results/forecasts.json` |
+| 13. Buying for 2 or 3 days | `multi_day.py` | `multi_day_scores.csv` and `safety_extra_multi_day.csv` |
+| 14. Charts | `model_charts.py`, `diagrams.py` | 8 charts, 2 diagrams and `clue_importance.csv` |
+| 15. File for the app | `make_forecasts.py` | `results/forecasts.json` |
 
 ### Words used in this document
 
@@ -105,6 +106,7 @@ python src/try_more_models.py
 python src/evaluate_models.py
 python src/final_test.py
 python src/order_logic.py
+python src/multi_day.py
 python src/model_charts.py
 python src/diagrams.py
 python src/make_forecasts.py
@@ -758,6 +760,18 @@ Overall, there was enough on 82% of the test rows, compared with 49% for the for
 
 We use a percentage and not a fixed number of kg, because sales change with the season. In a comparison, both gave almost the same result.
 
+### Buying for 2 or 3 days: multi_day.py
+
+A shopkeeper may buy for more than one day. `src/multi_day.py` trains one model for each day ahead. `add_diary_clues(daily, days_ahead)` moves the past clues, so that a forecast for the third day uses only what was known 3 days before. The total is the sum of the days. The model for tomorrow is exactly our final model.
+
+| Days | Sold on average | Model error | 7-day average x days | Enough with the extra |
+| --- | --- | --- | --- | --- |
+| 1 | 11.9 kg | 3.5 kg (29.6%) | 35.1% | 81.5% |
+| 2 | 23.8 kg | 5.9 kg (24.7%) | 29.3% | 81.4% |
+| 3 | 35.7 kg | 8.1 kg (22.8%) | 26.0% | 81.6% |
+
+Only cases in which every day is usable are counted. We decided on 1, 2 or 3 days after a test on the validation data, before looking at these numbers. That test also worked for 7 days, but we limit the app to 3 because fresh vegetables spoil and the data has no shelf life.
+
 ## 17. The file for the app
 
 `src/make_forecasts.py` saves `results/forecasts.json`. If the folder `frontend/public/` exists, it saves a copy there. The app has no Python. It reads this file and calculates the order itself, because only the shopkeeper knows the stock left.
@@ -772,12 +786,12 @@ We use a percentage and not a fixed number of kg, because sales change with the 
 | Field of each vegetable | Meaning |
 | --- | --- |
 | `on_sale` | False if it was not sold in the last 3 days. Then there is no forecast. |
-| `forecast_kg` | Expected sales tomorrow |
-| `extra_share` | Safety extra, 0.3 means 30% |
+| `leafy` | True for leafy vegetables, which spoil fast. This is our own assumption, based on the category. |
 | `loss_rate_pct` | Loss rate in percent |
+| `plans` | One entry for 1, 2 and 3 days, each with `forecast_kg` (total), `extra_share` (0.3 means 30%) and `reason` |
 | `reason` | A short sentence made by simple rules, not by the model |
+| `next_days` | The forecast and the real sales of each of the next 3 days, for the demo |
 | `history` | Sales of the last 14 days |
-| `really_sold_kg` | What was really sold the next day, for the demo |
 
 ## 18. Mistakes we made
 

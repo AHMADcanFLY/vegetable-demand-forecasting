@@ -3,18 +3,52 @@
   "days": [
     {
       "today": "2023-06-13",
-      "tomorrow": "2023-06-14",
       "label": "Normal day",
-      "festival": null,
+      "festivals": [],
       "items": [
         {
           "item_code": 102900005116714,
           "name": "Broccoli",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 11.5,
-          "extra_share": 0.3,
           "loss_rate_pct": 9.26,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 11.5,
+              "extra_share": 0.3,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 23.1,
+              "extra_share": 0.294,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 36.5,
+              "extra_share": 0.296,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 11.5,
+              "really_sold_kg": 8.9
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 11.6,
+              "really_sold_kg": 8.9
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 13.4,
+              "really_sold_kg": 10.2
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -72,17 +106,51 @@
               "date": "2023-06-13",
               "sold_kg": 10.2
             }
-          ],
-          "really_sold_kg": 8.9
+          ]
         },
         {
           "item_code": 102900005116899,
           "name": "Net Lotus Root (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 2.9,
-          "extra_share": 0.386,
           "loss_rate_pct": 5.54,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 2.9,
+              "extra_share": 0.386,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 5.7,
+              "extra_share": 0.303,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 9.9,
+              "extra_share": 0.299,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 2.9,
+              "really_sold_kg": 3.0
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 2.8,
+              "really_sold_kg": 6.9
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 4.2,
+              "really_sold_kg": 7.2
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -140,17 +208,51 @@
               "date": "2023-06-13",
               "sold_kg": 2.4
             }
-          ],
-          "really_sold_kg": 3.0
+          ]
         },
         {
           "item_code": 102900005116257,
           "name": "Eggplant (2)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 13.2,
-          "extra_share": 0.413,
           "loss_rate_pct": 6.07,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 13.2,
+              "extra_share": 0.413,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 26.6,
+              "extra_share": 0.362,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 40.9,
+              "extra_share": 0.315,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 13.2,
+              "really_sold_kg": 20.2
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 13.4,
+              "really_sold_kg": 7.8
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 14.3,
+              "really_sold_kg": 13.0
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -208,17 +310,51 @@
               "date": "2023-06-13",
               "sold_kg": 13.5
             }
-          ],
-          "really_sold_kg": 20.2
+          ]
         },
         {
           "item_code": 102900011016701,
           "name": "Wuhu Green Pepper (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 15.7,
-          "extra_share": 0.308,
           "loss_rate_pct": 5.7,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 15.7,
+              "extra_share": 0.308,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 30.5,
+              "extra_share": 0.293,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 47.2,
+              "extra_share": 0.317,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 15.7,
+              "really_sold_kg": 10.5
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 14.9,
+              "really_sold_kg": 9.6
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 16.7,
+              "really_sold_kg": 15.6
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -276,17 +412,51 @@
               "date": "2023-06-13",
               "sold_kg": 13.4
             }
-          ],
-          "really_sold_kg": 10.5
+          ]
         },
         {
           "item_code": 102900005115823,
           "name": "Shanghaiqing",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 4.4,
-          "extra_share": 0.459,
           "loss_rate_pct": 14.43,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 4.4,
+              "extra_share": 0.459,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 9.1,
+              "extra_share": 0.302,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 13.5,
+              "extra_share": 0.264,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 4.4,
+              "really_sold_kg": 1.9
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 4.7,
+              "really_sold_kg": 3.1
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 4.5,
+              "really_sold_kg": 4.7
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -344,17 +514,51 @@
               "date": "2023-06-13",
               "sold_kg": 4.4
             }
-          ],
-          "really_sold_kg": 1.9
+          ]
         },
         {
           "item_code": 102900005115786,
           "name": "Zhuyecai",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 10.8,
-          "extra_share": 0.537,
           "loss_rate_pct": 13.62,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 10.8,
+              "extra_share": 0.537,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 22.6,
+              "extra_share": 0.514,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 35.2,
+              "extra_share": 0.511,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 10.8,
+              "really_sold_kg": 16.5
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 11.8,
+              "really_sold_kg": 8.2
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 12.6,
+              "really_sold_kg": 12.0
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -412,17 +616,51 @@
               "date": "2023-06-13",
               "sold_kg": 9.5
             }
-          ],
-          "really_sold_kg": 16.5
+          ]
         },
         {
           "item_code": 102900005115762,
           "name": "Amaranth",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 4.3,
-          "extra_share": 0.504,
           "loss_rate_pct": 18.52,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 4.3,
+              "extra_share": 0.504,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 9.2,
+              "extra_share": 0.431,
+              "reason": "Close to the last 7 days"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 14.1,
+              "extra_share": 0.41,
+              "reason": "Close to the last 7 days"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": 4.3,
+              "really_sold_kg": 1.7
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": 5.0,
+              "really_sold_kg": 6.9
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": 4.8,
+              "really_sold_kg": 9.1
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -480,17 +718,32 @@
               "date": "2023-06-13",
               "sold_kg": 0.9
             }
-          ],
-          "really_sold_kg": 1.7
+          ]
         },
         {
           "item_code": 102900051010455,
           "name": "Huangbaicai (2)",
+          "leafy": true,
           "on_sale": false,
-          "forecast_kg": null,
-          "extra_share": 0.466,
           "loss_rate_pct": 15.61,
-          "reason": "Not sold in the last 3 days",
+          "plans": [],
+          "next_days": [
+            {
+              "date": "2023-06-14",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            },
+            {
+              "date": "2023-06-15",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            },
+            {
+              "date": "2023-06-16",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            }
+          ],
           "history": [
             {
               "date": "2023-05-31",
@@ -548,25 +801,58 @@
               "date": "2023-06-13",
               "sold_kg": null
             }
-          ],
-          "really_sold_kg": null
+          ]
         }
       ]
     },
     {
       "today": "2023-06-16",
-      "tomorrow": "2023-06-17",
       "label": "Weekend coming",
-      "festival": null,
+      "festivals": [],
       "items": [
         {
           "item_code": 102900005116714,
           "name": "Broccoli",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 16.1,
-          "extra_share": 0.3,
           "loss_rate_pct": 9.26,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 16.1,
+              "extra_share": 0.3,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 32.4,
+              "extra_share": 0.294,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 42.9,
+              "extra_share": 0.296,
+              "reason": "Includes the weekend"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 16.1,
+              "really_sold_kg": 26.8
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 16.2,
+              "really_sold_kg": 20.7
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 10.6,
+              "really_sold_kg": 12.4
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -624,17 +910,51 @@
               "date": "2023-06-16",
               "sold_kg": 10.2
             }
-          ],
-          "really_sold_kg": 26.8
+          ]
         },
         {
           "item_code": 102900005116899,
           "name": "Net Lotus Root (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 8.0,
-          "extra_share": 0.386,
           "loss_rate_pct": 5.54,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 8.0,
+              "extra_share": 0.386,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 14.4,
+              "extra_share": 0.303,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 17.1,
+              "extra_share": 0.299,
+              "reason": "Includes the weekend"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 8.0,
+              "really_sold_kg": 9.2
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 6.4,
+              "really_sold_kg": 8.2
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 2.8,
+              "really_sold_kg": 5.9
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -692,17 +1012,51 @@
               "date": "2023-06-16",
               "sold_kg": 7.2
             }
-          ],
-          "really_sold_kg": 9.2
+          ]
         },
         {
           "item_code": 102900005116257,
           "name": "Eggplant (2)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 19.0,
-          "extra_share": 0.413,
           "loss_rate_pct": 6.07,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 19.0,
+              "extra_share": 0.413,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 39.4,
+              "extra_share": 0.362,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 51.3,
+              "extra_share": 0.315,
+              "reason": "Close to the last 7 days"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 19.0,
+              "really_sold_kg": 30.5
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 20.3,
+              "really_sold_kg": 33.1
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 11.9,
+              "really_sold_kg": 11.1
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -760,17 +1114,51 @@
               "date": "2023-06-16",
               "sold_kg": 13.0
             }
-          ],
-          "really_sold_kg": 30.5
+          ]
         },
         {
           "item_code": 102900011016701,
           "name": "Wuhu Green Pepper (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 23.9,
-          "extra_share": 0.308,
           "loss_rate_pct": 5.7,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 23.9,
+              "extra_share": 0.308,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 48.5,
+              "extra_share": 0.293,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 62.7,
+              "extra_share": 0.317,
+              "reason": "Includes the weekend"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 23.9,
+              "really_sold_kg": 30.5
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 24.6,
+              "really_sold_kg": 22.1
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 14.2,
+              "really_sold_kg": 16.4
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -828,17 +1216,51 @@
               "date": "2023-06-16",
               "sold_kg": 15.6
             }
-          ],
-          "really_sold_kg": 30.5
+          ]
         },
         {
           "item_code": 102900005115823,
           "name": "Shanghaiqing",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 6.4,
-          "extra_share": 0.459,
           "loss_rate_pct": 14.43,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 6.4,
+              "extra_share": 0.459,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 11.6,
+              "extra_share": 0.302,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 15.3,
+              "extra_share": 0.264,
+              "reason": "Close to the last 7 days"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 6.4,
+              "really_sold_kg": 12.4
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 5.2,
+              "really_sold_kg": 4.6
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 3.7,
+              "really_sold_kg": 2.2
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -896,17 +1318,51 @@
               "date": "2023-06-16",
               "sold_kg": 4.7
             }
-          ],
-          "really_sold_kg": 12.4
+          ]
         },
         {
           "item_code": 102900005115786,
           "name": "Zhuyecai",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 17.3,
-          "extra_share": 0.537,
           "loss_rate_pct": 13.62,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 17.3,
+              "extra_share": 0.537,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 34.7,
+              "extra_share": 0.514,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 46.0,
+              "extra_share": 0.511,
+              "reason": "Includes the weekend"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 17.3,
+              "really_sold_kg": 34.1
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 17.4,
+              "really_sold_kg": 20.2
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 11.3,
+              "really_sold_kg": 12.5
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -964,17 +1420,51 @@
               "date": "2023-06-16",
               "sold_kg": 12.0
             }
-          ],
-          "really_sold_kg": 34.1
+          ]
         },
         {
           "item_code": 102900005115762,
           "name": "Amaranth",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 8.5,
-          "extra_share": 0.504,
           "loss_rate_pct": 18.52,
-          "reason": "Weekends usually sell more",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 8.5,
+              "extra_share": 0.504,
+              "reason": "Weekends usually sell more"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 16.0,
+              "extra_share": 0.431,
+              "reason": "Includes the weekend"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 21.5,
+              "extra_share": 0.41,
+              "reason": "Includes the weekend"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": 8.5,
+              "really_sold_kg": 14.7
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": 7.5,
+              "really_sold_kg": 5.3
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 5.5,
+              "really_sold_kg": 8.5
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -1032,17 +1522,32 @@
               "date": "2023-06-16",
               "sold_kg": 9.1
             }
-          ],
-          "really_sold_kg": 14.7
+          ]
         },
         {
           "item_code": 102900051010455,
           "name": "Huangbaicai (2)",
+          "leafy": true,
           "on_sale": false,
-          "forecast_kg": null,
-          "extra_share": 0.466,
           "loss_rate_pct": 15.61,
-          "reason": "Not sold in the last 3 days",
+          "plans": [],
+          "next_days": [
+            {
+              "date": "2023-06-17",
+              "forecast_kg": null,
+              "really_sold_kg": 1.1
+            },
+            {
+              "date": "2023-06-18",
+              "forecast_kg": null,
+              "really_sold_kg": 0.6
+            },
+            {
+              "date": "2023-06-19",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            }
+          ],
           "history": [
             {
               "date": "2023-06-03",
@@ -1100,25 +1605,58 @@
               "date": "2023-06-16",
               "sold_kg": null
             }
-          ],
-          "really_sold_kg": 1.1
+          ]
         }
       ]
     },
     {
       "today": "2023-06-18",
-      "tomorrow": "2023-06-19",
       "label": "Weekend ending",
-      "festival": null,
+      "festivals": [],
       "items": [
         {
           "item_code": 102900005116714,
           "name": "Broccoli",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 12.5,
-          "extra_share": 0.3,
           "loss_rate_pct": 9.26,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 12.5,
+              "extra_share": 0.3,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 26.3,
+              "extra_share": 0.294,
+              "reason": "Close to the last 7 days"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 44.4,
+              "extra_share": 0.296,
+              "reason": "More than the last 7 days"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 12.5,
+              "really_sold_kg": 12.4
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 13.8,
+              "really_sold_kg": 12.2
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 18.1,
+              "really_sold_kg": 16.7
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1176,17 +1714,51 @@
               "date": "2023-06-18",
               "sold_kg": 20.7
             }
-          ],
-          "really_sold_kg": 12.4
+          ]
         },
         {
           "item_code": 102900005116899,
           "name": "Net Lotus Root (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 4.6,
-          "extra_share": 0.386,
           "loss_rate_pct": 5.54,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 4.6,
+              "extra_share": 0.386,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 10.0,
+              "extra_share": 0.303,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 15.3,
+              "extra_share": 0.299,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 4.6,
+              "really_sold_kg": 5.9
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 5.4,
+              "really_sold_kg": 2.6
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 5.3,
+              "really_sold_kg": 7.6
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1244,17 +1816,51 @@
               "date": "2023-06-18",
               "sold_kg": 8.2
             }
-          ],
-          "really_sold_kg": 5.9
+          ]
         },
         {
           "item_code": 102900005116257,
           "name": "Eggplant (2)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 13.2,
-          "extra_share": 0.413,
           "loss_rate_pct": 6.07,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 13.2,
+              "extra_share": 0.413,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 25.5,
+              "extra_share": 0.362,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 41.4,
+              "extra_share": 0.315,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 13.2,
+              "really_sold_kg": 11.1
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 12.3,
+              "really_sold_kg": 16.1
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 15.9,
+              "really_sold_kg": 10.0
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1312,17 +1918,51 @@
               "date": "2023-06-18",
               "sold_kg": 33.1
             }
-          ],
-          "really_sold_kg": 11.1
+          ]
         },
         {
           "item_code": 102900011016701,
           "name": "Wuhu Green Pepper (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 14.6,
-          "extra_share": 0.308,
           "loss_rate_pct": 5.7,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 14.6,
+              "extra_share": 0.308,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 28.7,
+              "extra_share": 0.293,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 45.8,
+              "extra_share": 0.317,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 14.6,
+              "really_sold_kg": 16.4
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 14.1,
+              "really_sold_kg": 13.3
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 17.1,
+              "really_sold_kg": 12.8
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1380,17 +2020,51 @@
               "date": "2023-06-18",
               "sold_kg": 22.1
             }
-          ],
-          "really_sold_kg": 16.4
+          ]
         },
         {
           "item_code": 102900005115823,
           "name": "Shanghaiqing",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 3.7,
-          "extra_share": 0.459,
           "loss_rate_pct": 14.43,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 3.7,
+              "extra_share": 0.459,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 6.9,
+              "extra_share": 0.302,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 12.4,
+              "extra_share": 0.264,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 3.7,
+              "really_sold_kg": 2.2
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 3.1,
+              "really_sold_kg": 3.4
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 5.5,
+              "really_sold_kg": 2.6
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1448,17 +2122,51 @@
               "date": "2023-06-18",
               "sold_kg": 4.6
             }
-          ],
-          "really_sold_kg": 2.2
+          ]
         },
         {
           "item_code": 102900005115786,
           "name": "Zhuyecai",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 14.6,
-          "extra_share": 0.537,
           "loss_rate_pct": 13.62,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 14.6,
+              "extra_share": 0.537,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 28.7,
+              "extra_share": 0.514,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 45.0,
+              "extra_share": 0.511,
+              "reason": "Weekdays usually sell less than weekends"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 14.6,
+              "really_sold_kg": 12.5
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 14.1,
+              "really_sold_kg": 9.1
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 16.3,
+              "really_sold_kg": 14.3
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1516,17 +2224,51 @@
               "date": "2023-06-18",
               "sold_kg": 20.2
             }
-          ],
-          "really_sold_kg": 12.5
+          ]
         },
         {
           "item_code": 102900005115762,
           "name": "Amaranth",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 4.9,
-          "extra_share": 0.504,
           "loss_rate_pct": 18.52,
-          "reason": "Weekdays usually sell less than weekends",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 4.9,
+              "extra_share": 0.504,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 9.9,
+              "extra_share": 0.431,
+              "reason": "Weekdays usually sell less than weekends"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 16.8,
+              "extra_share": 0.41,
+              "reason": "Close to the last 7 days"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 4.9,
+              "really_sold_kg": 8.5
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 5.0,
+              "really_sold_kg": 7.9
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 6.9,
+              "really_sold_kg": 10.1
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1584,17 +2326,51 @@
               "date": "2023-06-18",
               "sold_kg": 5.3
             }
-          ],
-          "really_sold_kg": 8.5
+          ]
         },
         {
           "item_code": 102900051010455,
           "name": "Huangbaicai (2)",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 0.8,
-          "extra_share": 0.466,
           "loss_rate_pct": 15.61,
-          "reason": "Close to the last 7 days",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 0.8,
+              "extra_share": 0.466,
+              "reason": "Close to the last 7 days"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 2.2,
+              "extra_share": 0.347,
+              "reason": "More than the last 7 days"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 3.0,
+              "extra_share": 0.312,
+              "reason": "More than the last 7 days"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-19",
+              "forecast_kg": 0.8,
+              "really_sold_kg": null
+            },
+            {
+              "date": "2023-06-20",
+              "forecast_kg": 1.4,
+              "really_sold_kg": null
+            },
+            {
+              "date": "2023-06-21",
+              "forecast_kg": 0.8,
+              "really_sold_kg": null
+            }
+          ],
           "history": [
             {
               "date": "2023-06-05",
@@ -1652,25 +2428,63 @@
               "date": "2023-06-18",
               "sold_kg": 0.6
             }
-          ],
-          "really_sold_kg": null
+          ]
         }
       ]
     },
     {
       "today": "2023-06-21",
-      "tomorrow": "2023-06-22",
       "label": "Festival tomorrow",
-      "festival": "Dragon Boat",
+      "festivals": [
+        {
+          "date": "2023-06-22",
+          "name": "Dragon Boat"
+        }
+      ],
       "items": [
         {
           "item_code": 102900005116714,
           "name": "Broccoli",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 22.1,
-          "extra_share": 0.3,
           "loss_rate_pct": 9.26,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 22.1,
+              "extra_share": 0.3,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 37.8,
+              "extra_share": 0.294,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 61.7,
+              "extra_share": 0.296,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 22.1,
+              "really_sold_kg": 17.9
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 15.7,
+              "really_sold_kg": 9.3
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 23.8,
+              "really_sold_kg": 9.4
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -1728,17 +2542,51 @@
               "date": "2023-06-21",
               "sold_kg": 16.7
             }
-          ],
-          "really_sold_kg": 17.9
+          ]
         },
         {
           "item_code": 102900005116899,
           "name": "Net Lotus Root (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 8.0,
-          "extra_share": 0.386,
           "loss_rate_pct": 5.54,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 8.0,
+              "extra_share": 0.386,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 14.6,
+              "extra_share": 0.303,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 23.4,
+              "extra_share": 0.299,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 8.0,
+              "really_sold_kg": 15.5
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 6.6,
+              "really_sold_kg": 6.0
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 8.8,
+              "really_sold_kg": 7.7
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -1796,17 +2644,51 @@
               "date": "2023-06-21",
               "sold_kg": 7.6
             }
-          ],
-          "really_sold_kg": 15.5
+          ]
         },
         {
           "item_code": 102900005116257,
           "name": "Eggplant (2)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 19.7,
-          "extra_share": 0.413,
           "loss_rate_pct": 6.07,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 19.7,
+              "extra_share": 0.413,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 33.3,
+              "extra_share": 0.362,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 52.6,
+              "extra_share": 0.315,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 19.7,
+              "really_sold_kg": 15.5
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 13.6,
+              "really_sold_kg": 18.3
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 19.3,
+              "really_sold_kg": 13.6
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -1864,17 +2746,51 @@
               "date": "2023-06-21",
               "sold_kg": 10.0
             }
-          ],
-          "really_sold_kg": 15.5
+          ]
         },
         {
           "item_code": 102900011016701,
           "name": "Wuhu Green Pepper (1)",
+          "leafy": false,
           "on_sale": true,
-          "forecast_kg": 22.8,
-          "extra_share": 0.308,
           "loss_rate_pct": 5.7,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 22.8,
+              "extra_share": 0.308,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 38.7,
+              "extra_share": 0.293,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 64.9,
+              "extra_share": 0.317,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 22.8,
+              "really_sold_kg": 19.0
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 15.9,
+              "really_sold_kg": 14.4
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 26.3,
+              "really_sold_kg": 18.0
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -1932,17 +2848,51 @@
               "date": "2023-06-21",
               "sold_kg": 12.8
             }
-          ],
-          "really_sold_kg": 19.0
+          ]
         },
         {
           "item_code": 102900005115823,
           "name": "Shanghaiqing",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 5.2,
-          "extra_share": 0.459,
           "loss_rate_pct": 14.43,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 5.2,
+              "extra_share": 0.459,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 9.1,
+              "extra_share": 0.302,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 15.7,
+              "extra_share": 0.264,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 5.2,
+              "really_sold_kg": 4.1
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 3.9,
+              "really_sold_kg": 4.7
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 6.6,
+              "really_sold_kg": 5.1
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -2000,17 +2950,51 @@
               "date": "2023-06-21",
               "sold_kg": 2.6
             }
-          ],
-          "really_sold_kg": 4.1
+          ]
         },
         {
           "item_code": 102900005115786,
           "name": "Zhuyecai",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 21.6,
-          "extra_share": 0.537,
           "loss_rate_pct": 13.62,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 21.6,
+              "extra_share": 0.537,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 35.3,
+              "extra_share": 0.514,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 54.3,
+              "extra_share": 0.511,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 21.6,
+              "really_sold_kg": 16.3
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 13.7,
+              "really_sold_kg": 21.1
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 19.0,
+              "really_sold_kg": 16.6
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -2068,17 +3052,51 @@
               "date": "2023-06-21",
               "sold_kg": 14.3
             }
-          ],
-          "really_sold_kg": 16.3
+          ]
         },
         {
           "item_code": 102900005115762,
           "name": "Amaranth",
+          "leafy": true,
           "on_sale": true,
-          "forecast_kg": 10.9,
-          "extra_share": 0.504,
           "loss_rate_pct": 18.52,
-          "reason": "Tomorrow is Dragon Boat",
+          "plans": [
+            {
+              "days": 1,
+              "forecast_kg": 10.9,
+              "extra_share": 0.504,
+              "reason": "Tomorrow is Dragon Boat"
+            },
+            {
+              "days": 2,
+              "forecast_kg": 19.8,
+              "extra_share": 0.431,
+              "reason": "Includes Dragon Boat"
+            },
+            {
+              "days": 3,
+              "forecast_kg": 31.8,
+              "extra_share": 0.41,
+              "reason": "Includes Dragon Boat"
+            }
+          ],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": 10.9,
+              "really_sold_kg": 13.9
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": 8.8,
+              "really_sold_kg": 8.2
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": 12.0,
+              "really_sold_kg": 14.4
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -2136,17 +3154,32 @@
               "date": "2023-06-21",
               "sold_kg": 10.1
             }
-          ],
-          "really_sold_kg": 13.9
+          ]
         },
         {
           "item_code": 102900051010455,
           "name": "Huangbaicai (2)",
+          "leafy": true,
           "on_sale": false,
-          "forecast_kg": null,
-          "extra_share": 0.466,
           "loss_rate_pct": 15.61,
-          "reason": "Not sold in the last 3 days",
+          "plans": [],
+          "next_days": [
+            {
+              "date": "2023-06-22",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            },
+            {
+              "date": "2023-06-23",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            },
+            {
+              "date": "2023-06-24",
+              "forecast_kg": null,
+              "really_sold_kg": null
+            }
+          ],
           "history": [
             {
               "date": "2023-06-08",
@@ -2204,8 +3237,7 @@
               "date": "2023-06-21",
               "sold_kg": null
             }
-          ],
-          "really_sold_kg": null
+          ]
         }
       ]
     }

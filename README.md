@@ -24,6 +24,7 @@ python src/try_more_models.py
 python src/evaluate_models.py
 python src/final_test.py
 python src/order_logic.py
+python src/multi_day.py
 python src/model_charts.py
 python src/diagrams.py
 python src/make_forecasts.py
@@ -43,6 +44,7 @@ python src/make_forecasts.py
 | `evaluate_models.py` | All measures for all models |
 | `final_test.py` | Final score on new days |
 | `order_logic.py` | Safety extra and order amount |
+| `multi_day.py` | Forecasts for buying 2 or 3 days at once |
 | `model_charts.py`, `diagrams.py` | 8 charts and 2 diagrams |
 | `make_forecasts.py` | The file for the app |
 

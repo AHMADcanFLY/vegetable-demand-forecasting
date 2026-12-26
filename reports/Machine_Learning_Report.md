@@ -294,6 +294,20 @@ The forecast for broccoli is 12 kg, and the shop has 5 kg left:
 
 The goal of 80% is reached overall. The price is more stock left over, but much of it can be sold the next day, and it is subtracted from the next order.
 
+### Buying for 2 or 3 Days
+
+A shopkeeper does not always go to the market every day. We therefore trained the same kind of model for the second and the third day ahead. These models use only what is known 2 or 3 days earlier. The forecast for 3 days is the sum of the three days, and each number of days has its own safety extra.
+
+The table shows the test days. The errors are given as a share of the total sales:
+
+| Buying for | Sold on average | Model error | 7-day average x days | Enough with the extra |
+| --- | --- | --- | --- | --- |
+| 1 day | 11.9 kg | 30% | 35% | 82% |
+| 2 days | 23.8 kg | 25% | 29% | 81% |
+| 3 days | 35.7 kg | 23% | 26% | 82% |
+
+The share falls because a day that is too high and a day that is too low partly cancel out. The model also worked for 7 days on the validation data, but we limited the app to 3 days. Leafy vegetables spoil quickly, and our data has no shelf life. The app therefore warns the user when he buys leafy vegetables for more than one day.
+
 ### Problems and Solutions
 
 | Problem | Solution |
@@ -304,7 +318,7 @@ The goal of 80% is reached overall. The price is more stock left over, but much 
 ## 11. Limitations and Future Work
 
 - Three vegetables stay below the goal of 80%: lotus root (70%), eggplant (74%) and Shanghaiqing (74%).
-- The loss correction could not be tested, because the data has no daily waste.
+- The loss correction could not be tested, because the data has no daily waste. For 2 or 3 days, the real loss may be higher than the loss rate we use.
 - We cannot see when an item sold out, so real demand may be higher than recorded sales.
 - The test part was opened twice, and the settings of the newer models were chosen by trying only a few.
 - The data is from one shop in China. For a shop in Pakistan, the model must be trained again with local sales and festivals.

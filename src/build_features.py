@@ -9,16 +9,17 @@ ITEM = ["item_code", "category"]
 DROPPED = ["days_since_new_year"]
 
 
-def add_diary_clues(daily):
+def add_diary_clues(daily, days_ahead=1):
+    """Clues from the past. With days_ahead=3, they stop 3 days before the day we predict."""
     daily = daily.sort_values(["item_code", "date"]).copy()
     sales = daily.groupby("item_code")["qty_kg_capped"]
-    daily["sold_yesterday"] = sales.shift(1)
+    daily["sold_yesterday"] = sales.shift(days_ahead)
     daily["sold_last_week"] = sales.shift(7)
-    daily["avg_7_days"] = sales.transform(lambda s: s.shift(1).rolling(7, min_periods=1).mean())
+    daily["avg_7_days"] = sales.transform(lambda s: s.shift(days_ahead).rolling(7, min_periods=1).mean())
     same_weekday = pd.concat([sales.shift(7 * week) for week in range(1, 5)], axis=1)
     daily["avg_4_weekdays"] = same_weekday.mean(axis=1)
-    daily["last_price"] = daily.groupby("item_code")["avg_price"].transform(lambda p: p.ffill().shift(1))
-    daily["last_cost"] = daily.groupby("item_code")["wholesale_price"].transform(lambda p: p.ffill().shift(1))
+    daily["last_price"] = daily.groupby("item_code")["avg_price"].transform(lambda p: p.ffill().shift(days_ahead))
+    daily["last_cost"] = daily.groupby("item_code")["wholesale_price"].transform(lambda p: p.ffill().shift(days_ahead))
     return daily
 
 

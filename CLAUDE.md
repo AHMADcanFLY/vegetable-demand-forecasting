@@ -53,7 +53,7 @@ Kaggle "Supermarket Sales Data": one supermarket in China, 1 July 2020 to 30 Jun
 - Gaps of up to 3 open days count as zero sales, longer gaps are not stocked and are skipped. This is an assumption to state in the report. Tested, see the checklist.
 - Holiday spikes stay in the data because they are real demand.
 - Features may only use what the shop knows before the day being predicted: no same-day price or discount.
-- Forecast the next day first. Add days 2 to 7 only if time allows.
+- The app forecasts 1, 2 or 3 days. See Buying for 2 or 3 days.
 - Train one model on all 47 items sold on at least 365 days, with the item as a feature. Score it and show it in the app only for the 8 `in_app` vegetables.
 - Why 47: it uses 681,080 sales (78% of the file) instead of 29%. A quick validation test gave MAE 4.29 kg with 47 items, 4.36 with 8, 4.47 with 89 and 4.50 with 159, so adding rarely sold items did not help. These are not final scores.
 - Never create fake rows to make the data look bigger.
@@ -112,8 +112,14 @@ Final model: **LightGBM** with 13 clues, in `src/train_models.py`. It learns to 
 - On the test days there was enough in 82% of the cases, against 49% with the forecast only.
 - Shelf life is not used, because the data does not have it.
 
+## Buying for 2 or 3 days (`src/multi_day.py`)
+- One model for each day ahead, with past clues that stop 2 or 3 days earlier. The total is the sum of the days. Day 1 is exactly the final model.
+- Test error as a share of sales: 30% for 1 day, 25% for 2, 23% for 3 (7-day average x days: 35%, 29%, 26%). Enough with the extra: 81 to 82%.
+- The app offers 1, 2 or 3 days. Not 7, because fresh vegetables spoil and the data has no shelf life.
+- Leafy vegetables get a warning for 2 or 3 days. Which ones are leafy comes from the category, our own assumption.
+
 ## Forecasts for the app (`src/make_forecasts.py`)
-Writes `results/forecasts.json`, and a copy to `frontend/public/` if that folder exists. Four demo days, each with a forecast for the next day: 13 June 2023 (normal), 16 June (weekend coming), 18 June (weekend ending), 21 June (Dragon Boat tomorrow). For each vegetable: `on_sale`, `forecast_kg`, `extra_share`, `loss_rate_pct`, `reason`, `history` (14 days), `really_sold_kg`. The app calculates the order, because only the shopkeeper knows the stock left. The reasons are simple rules, not ML.
+Writes `results/forecasts.json`, and a copy to `frontend/public/` if that folder exists. Four demo days, each with forecasts for the next 1, 2 and 3 days: 13 June 2023 (normal), 16 June (weekend coming), 18 June (weekend ending), 21 June (Dragon Boat tomorrow). For each vegetable: `on_sale`, `leafy`, `loss_rate_pct`, `plans` (for 1, 2 and 3 days: `forecast_kg`, `extra_share`, `reason`), `next_days` (forecast and real sales per day), `history` (14 days). The app calculates the order, because only the shopkeeper knows the stock left. The reasons are simple rules, not ML.
 
 ## Fair testing
 Never shuffle. Split by date:
@@ -166,6 +172,7 @@ python src/try_more_models.py
 python src/evaluate_models.py
 python src/final_test.py
 python src/order_logic.py
+python src/multi_day.py
 python src/model_charts.py
 python src/diagrams.py
 python src/make_forecasts.py
