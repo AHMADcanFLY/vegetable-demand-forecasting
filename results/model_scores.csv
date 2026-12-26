@@ -4,3 +4,4 @@ Same day last week,8.21,7.74,-26%
 Linear Regression,5.84,4.93,20%
 Random Forest,2.07,4.61,25%
 Gradient Boosting,4.97,4.32,30%
+LightGBM,4.8,4.17,32%

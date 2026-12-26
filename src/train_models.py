@@ -1,8 +1,9 @@
-"""Compare two simple guesses with three real models.
+"""Compare two simple guesses with four real models.
 
 Run after build_features.py. Saves results/model_scores.csv.
 """
 import pandas as pd
+from lightgbm import LGBMRegressor
 from sklearn.compose import make_column_transformer
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
@@ -14,6 +15,7 @@ from config import FEATURES, RESULTS, ROOT
 
 CLUES = DIARY + CALENDAR + ITEM
 SEED = 42
+OWN_GROUPS = ["Gradient Boosting", "LightGBM"]
 BASELINES = {
     "Same day last week": "sold_last_week",
     "7-day average": "avg_7_days",
@@ -43,12 +45,14 @@ def make_models():
         "Linear Regression": make_pipeline(labels(ITEM + ["weekday", "month"]), LinearRegression()),
         "Random Forest": make_pipeline(labels(ITEM), RandomForestRegressor(n_estimators=300, n_jobs=-1, random_state=SEED)),
         "Gradient Boosting": HistGradientBoostingRegressor(categorical_features="from_dtype", random_state=SEED),
+        "LightGBM": LGBMRegressor(objective="mae", n_estimators=300, learning_rate=0.05,
+                                  random_state=SEED, deterministic=True, force_row_wise=True, verbose=-1),
     }
 
 
 def prepare(name, rows, train):
-    """Boosting handles empty clues and item groups itself. The other two need filled clues."""
-    if name == "Gradient Boosting":
+    """Both boosting models handle empty clues and item groups themselves. The other two need filled clues."""
+    if name in OWN_GROUPS:
         groups = {clue: pd.CategoricalDtype(sorted(train[clue].unique())) for clue in ITEM}
         return rows[CLUES].astype(groups)
     return fill_empty(rows, train)[CLUES]

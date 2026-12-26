@@ -1,0 +1,6 @@
+model,average_error_kg,best_run,worst_run,better_than_ours_in
+LightGBM,4.22,4.08,4.28,4
+CatBoost,4.25,4.14,4.35,4
+XGBoost,4.31,4.26,4.36,4
+Gradient Boosting,4.37,4.17,4.5,0
+Neural network,4.79,4.6,4.97,0

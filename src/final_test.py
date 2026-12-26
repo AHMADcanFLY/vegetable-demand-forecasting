@@ -1,6 +1,8 @@
 """The final score of the chosen model on days it has never seen (April to June 2023).
 
-The model was chosen on the validation part. Do not change it because of this result.
+LightGBM was chosen on the validation part (see try_more_models.py). This is the second time we
+open the test part: the first time was with Gradient Boosting, shown here for comparison.
+Do not change the model because of this result.
 Run after train_models.py.
 """
 import pandas as pd
@@ -8,7 +10,8 @@ import pandas as pd
 from config import RESULTS, ROOT
 from train_models import BASELINES, average_error, fill_empty, load_table, make_models, prepare
 
-CHOSEN = "Gradient Boosting"
+CHOSEN = "LightGBM"
+FIRST_CHOICE = "Gradient Boosting"
 
 
 def main():
@@ -17,9 +20,10 @@ def main():
     test = table[(table["part"] == "test") & (table["in_app"] == 1)].copy()
 
     guesses = {name: fill_empty(test, learn)[clue] for name, clue in BASELINES.items()}
-    model = make_models()[CHOSEN]
-    model.fit(prepare(CHOSEN, learn, learn), learn["target"])
-    guesses[CHOSEN] = pd.Series(model.predict(prepare(CHOSEN, test, learn)).clip(min=0), index=test.index)
+    for name in [FIRST_CHOICE, CHOSEN]:
+        model = make_models()[name]
+        model.fit(prepare(name, learn, learn), learn["target"])
+        guesses[name] = pd.Series(model.predict(prepare(name, test, learn)).clip(min=0), index=test.index)
 
     scores = pd.DataFrame([[name, average_error(guess, test)] for name, guess in guesses.items()],
                           columns=["model", "test_error_kg"])
@@ -38,7 +42,7 @@ def main():
     by_item.round(2).to_csv(RESULTS / "final_scores_by_item.csv")
     test[["date", "item_code", "item_name", "really_sold", "forecast", "baseline"]].to_csv(RESULTS / "test_forecasts.csv", index=False)
 
-    print(f"Learned from {len(learn):,} rows, tested once on {len(test)} rows (April to June 2023)")
+    print(f"Learned from {len(learn):,} rows, tested on {len(test)} rows (April to June 2023)")
     print(f"These vegetables sold {test['really_sold'].mean():.1f} kg a day on average\n")
     print(scores.round(2).to_string(index=False))
     print("\n" + by_item.round(2).to_string())
