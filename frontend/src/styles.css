@@ -1,0 +1,194 @@
+/* 1. Colours and fonts. Change a colour here and it changes everywhere. */
+:root {
+  --aubergine: #35183c;
+  --yellow: #ffc21a;
+  --lilac: #d39be5;
+  --pale-blue: #dfe7f2;
+  --soft-yellow: #ffe9ad;
+  --green: #1c6b3c;
+  --red: #8c1d18;
+  --muted: #55405c;
+  --line: #cfd8e6;
+  --bar: #8f7f98;
+
+  --heading: 'Bricolage Grotesque', sans-serif;
+  --text: 'Atkinson Hyperlegible', sans-serif;
+}
+
+/* 2. Basics for every page */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: white;
+  color: var(--aubergine);
+  font-family: var(--text);
+  font-size: 18.5px;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 42px;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* The blue outline shows keyboard users where they are */
+:focus-visible {
+  outline: 3px solid #2456c7;
+  outline-offset: 2px;
+}
+
+/* 3. The app fills the window, so there is no empty space at the bottom */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* 4. Menu on a laptop: a white bar at the top */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--heading);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 30px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 3px 2px 0;
+  border-bottom: 3px solid transparent;
+  font-size: 19.5px;
+  text-decoration: none;
+}
+
+/* React Router adds the class "active" to the link of the open page */
+.menu-link.active {
+  border-bottom-color: var(--aubergine);
+  font-weight: 700;
+}
+
+.menu-icon,
+.short-name {
+  display: none;
+}
+
+/* 5. Phone: the same menu moves to the bottom, with icons and short names */
+@media (max-width: 760px) {
+  body {
+    font-size: 17px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .app {
+    padding-bottom: 62px;
+  }
+
+  .page {
+    padding: 16px;
+  }
+
+  .top-bar {
+    height: 54px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 31px;
+  }
+
+  .menu {
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    gap: 0;
+    height: 62px;
+    border-top: 1px solid var(--line);
+    background: white;
+  }
+
+  .menu-link {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .menu-link.active {
+    border-top-color: var(--aubergine);
+    color: var(--aubergine);
+  }
+
+  .menu-icon {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .long-name {
+    display: none;
+  }
+
+  .short-name {
+    display: inline;
+  }
+}
