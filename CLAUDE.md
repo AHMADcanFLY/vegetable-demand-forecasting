@@ -141,21 +141,23 @@ Never shuffle. Split by date:
 | `reports/` | HCI report for Mam Natasha, usability test notes |
 
 ## The app
-- React, no backend. It reads `forecasts.json`.
+- Name: Taza. React with Vite in `frontend/`, no backend. It reads `forecasts.json`. The About page uses `frontend/src/data/about.json`, made by `src/make_about.py`.
+- The shopkeeper's stock, own amounts and sent orders are saved in the browser (localStorage).
 - The data ends on 30 June 2023, so it is a demo that treats a day in June 2023 as today. Say this in the app.
-- Screens: today's orders, item details (chart, reason, edit), update stock
+- Pages: Home, Orders (list, details, change amount), Stock, Check and send (WhatsApp or copy), Sent, About (data and model), Need help?
+- Tests: `npm test` in `frontend/`
 - The order amount is the biggest thing on screen, with a short reason. The user can change it.
 - Works on phones, contrast of at least 4.5:1, never colour alone, keyboard support, labelled inputs, clear saved and error messages
 
 ## The project is done when
 - Models are compared fairly with the baseline
 - Each vegetable gets a sensible order amount
-- The 3 screens work on phone and laptop and were tried by 2 or 3 people
+- All pages work on phone and laptop and were tried by 2 or 3 people
 - The final report explains choices, results and limits
 - Ahmad can explain every step himself
 
 ## Start here
-The Data Science and ML parts are done. Next: agree on the app design, then build the React app in `frontend/`. Do not write code until Ahmad says so.
+The Data Science part, the ML part, the app design and all app pages are done. Next: last checks on phone and keyboard, a test with 2 or 3 people, then the HCI report.
 
 ## Commands
 ```
@@ -176,4 +178,6 @@ python src/multi_day.py
 python src/model_charts.py
 python src/diagrams.py
 python src/make_forecasts.py
+python src/make_about.py
 ```
+The app: `cd frontend`, then `npm run dev`.

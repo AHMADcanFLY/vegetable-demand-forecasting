@@ -1,0 +1,247 @@
+.column-chart,
+.bar-chart {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-bar {
+  font-weight: 700;
+}
+
+/* 1. Standing bars */
+.column-chart {
+  --chart-height: 220px;
+  margin-top: auto;
+  display: flex;
+  gap: 12px;
+  text-align: center;
+}
+
+.column-chart li {
+  flex: 1;
+  height: calc(var(--chart-height) + 28px);
+  min-width: 0;
+  /* The number sits right on top of its bar */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.column-chart span {
+  white-space: nowrap;
+}
+
+.bar-room {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+/* 28px stays free at the top for the number */
+.bar-tall {
+  height: calc((var(--chart-height) - 28px) * var(--share));
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+}
+
+.main-bar .bar-tall {
+  background: var(--yellow);
+}
+
+/* 2. Lying bars */
+.bar-chart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.bar-chart li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-chart .bar-name {
+  flex: none;
+  width: var(--name-width);
+  line-height: 1.2;
+  text-align: right;
+}
+
+.bar-space {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.bar {
+  flex: none;
+  width: calc((100% - 128px) * var(--share));
+  height: 26px;
+  border-radius: 0 4px 4px 0;
+  background: var(--bar);
+}
+
+.main-bar .bar {
+  background: var(--yellow);
+}
+
+/* 3. Months */
+.month-map {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.month-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.month-row .bar-name {
+  flex: none;
+  width: 122px;
+  padding-right: 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.month {
+  flex: 1;
+  height: 25px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--aubergine) var(--dark), #e8e1eb);
+}
+
+.month.none {
+  border: 1.5px dashed var(--bar);
+  background: none;
+}
+
+.month-row strong,
+.month-row .best {
+  flex: none;
+  width: 42px;
+  padding-left: 4px;
+  text-align: left;
+}
+
+.month-names {
+  font-size: 17px;
+  text-align: center;
+}
+
+.month-names span:not(.bar-name, .best) {
+  flex: 1;
+}
+
+/* 4. Lines */
+.line-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.line-names span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.line-names span::before {
+  content: '';
+  width: 26px;
+  border-top: 4px solid var(--bar);
+}
+
+.line-names .forecast-line::before {
+  border-top: 4px dashed var(--aubergine);
+}
+
+.line-chart {
+  position: relative;
+  height: 230px;
+  margin: 18px 8px 32px 34px;
+}
+
+.line-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line-chart polyline {
+  fill: none;
+  stroke-linejoin: round;
+  /* The drawing is stretched, but the lines keep their thickness */
+  vector-effect: non-scaling-stroke;
+}
+
+.line-chart .sold {
+  stroke: var(--bar);
+  stroke-width: 3.5;
+}
+
+.line-chart .forecast {
+  stroke: var(--aubergine);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+}
+
+.kg-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1.5px solid var(--line);
+  line-height: 0;
+  text-indent: -28px;
+}
+
+.day-mark {
+  position: absolute;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1080px) {
+  .column-chart {
+    --chart-height: 170px;
+    gap: 6px;
+  }
+
+  .bar {
+    height: 22px;
+  }
+
+  .month-row {
+    gap: 2px;
+  }
+
+  .month-row .bar-name {
+    width: 102px;
+    padding-right: 6px;
+    font-size: 16px;
+  }
+
+  .month {
+    height: 20px;
+  }
+
+  .line-chart {
+    height: 180px;
+  }
+}

@@ -35,6 +35,7 @@ export default function App() {
           <Route path="/send" element={<Send />} />
           <Route path="/sent" element={<Sent />} />
           <Route path="/about" element={<About />} />
+          <Route path="/about/model" element={<About tab="model" />} />
           <Route path="/help" element={<Help />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

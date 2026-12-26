@@ -10,3 +10,5 @@ export const VEGETABLES = [
   { code: 102900005116899, name: 'Lotus root' },
   { code: 102900051010455, name: 'Huangbaicai', hint: 'Chinese cabbage' },
 ]
+
+export const nameOf = (code) => VEGETABLES.find((v) => v.code === code).name

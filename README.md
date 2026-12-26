@@ -28,6 +28,15 @@ python src/multi_day.py
 python src/model_charts.py
 python src/diagrams.py
 python src/make_forecasts.py
+python src/make_about.py
+```
+
+Then start the app (needs Node.js 24):
+
+```
+cd frontend
+npm install
+npm run dev
 ```
 
 | Script | What it makes |
@@ -46,7 +55,8 @@ python src/make_forecasts.py
 | `order_logic.py` | Safety extra and order amount |
 | `multi_day.py` | Forecasts for buying 2 or 3 days at once |
 | `model_charts.py`, `diagrams.py` | 8 charts and 2 diagrams |
-| `make_forecasts.py` | The file for the app |
+| `make_forecasts.py` | The forecasts for the app |
+| `make_about.py` | The numbers for the About page of the app |
 
 ## Order formula
 
