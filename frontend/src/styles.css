@@ -245,6 +245,11 @@ select {
   font-weight: 800;
 }
 
+.price-tag.changed {
+  background: var(--aubergine);
+  color: white;
+}
+
 .price-tag.big {
   --point: 30px;
   padding: 0 32px 0 54px;

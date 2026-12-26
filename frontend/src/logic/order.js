@@ -23,17 +23,17 @@ export function workOutOrder(item, days, stock = 0) {
 }
 
 // One entry for each vegetable of a day. "result" is null when it is not on sale.
-export function workOutDay(day, days, stock = {}) {
+// "result.order" is what we suggest. "amount" is what will be ordered: the shopkeeper's own
+// amount if there is one, or else our suggestion.
+export function workOutDay(day, days, stock = {}, changes = {}) {
   return VEGETABLES.map((vegetable) => {
     const item = day.items.find((i) => i.item_code === vegetable.code)
-    return {
-      ...vegetable,
-      item,
-      result: item.on_sale ? workOutOrder(item, days, stock[vegetable.code]) : null,
-    }
+    const result = item.on_sale ? workOutOrder(item, days, stock[vegetable.code]) : null
+    const amount = result ? (changes[vegetable.code] ?? result.order) : 0
+    return { ...vegetable, item, result, amount, isChanged: result !== null && amount !== result.order }
   })
 }
 
 export function totalOrder(vegetables) {
-  return vegetables.reduce((sum, v) => sum + (v.result ? v.result.order : 0), 0)
+  return vegetables.reduce((sum, v) => sum + v.amount, 0)
 }

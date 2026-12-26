@@ -294,6 +294,180 @@
   background: var(--yellow);
 }
 
+/* Messages and buttons for an own amount */
+.saved {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 6px 18px;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+}
+
+.saved span {
+  flex: 1;
+}
+
+.saved path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.saved button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The place for the message is always there for screen readers, but takes no room when empty */
+.details-body > [role='status']:empty {
+  display: none;
+}
+
+.details-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.details-buttons .button {
+  flex: 1;
+}
+
+.change-dialog {
+  width: 480px;
+  max-width: 92vw;
+  padding: 32px;
+  border: 0;
+  border-radius: 20px;
+  color: inherit;
+}
+
+.change-dialog::backdrop {
+  background: rgb(53 24 60 / 60%);
+}
+
+.change-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.change-dialog h2 {
+  font-size: 30px;
+  text-align: center;
+}
+
+/* Same width on both sides, so the title stays in the middle */
+.change-top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin: -8px -14px 0;
+}
+
+.change-top button {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+
+.change-top button:hover {
+  background: var(--pale-blue);
+}
+
+.change-top path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.change-dialog p {
+  margin: 0;
+  text-align: center;
+}
+
+.change-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.change-amount button {
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--aubergine);
+  border-radius: 12px;
+  background: white;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.change-amount .price-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 24px 0 44px;
+}
+
+.change-amount input {
+  height: 84px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  text-align: right;
+}
+
+/* The tag cuts off outlines, so the number gets a line under it instead */
+.change-amount input:focus {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+/* Keeps the buttons in place when a message comes or goes */
+.change-message {
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.change-mistake {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fbe4e2;
+  color: var(--red);
+}
+
+.change-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.change-buttons .button {
+  flex: 1;
+}
+
 /* Small laptop: the day buttons go under the title */
 @media (max-width: 1300px) {
   .list-top {
@@ -403,7 +577,7 @@
   }
 
   .details-top {
-    gap: 12px;
+    gap: 10px;
   }
 
   .details-top .vegetable-icon {
@@ -412,7 +586,8 @@
   }
 
   .details-top h2 {
-    font-size: 28px;
+    min-width: 0;
+    font-size: 25px;
   }
 
   .details h2 .hint {
@@ -465,10 +640,61 @@
   .chart-day:not(.forecast, .highest) .chart-kg {
     visibility: hidden;
   }
+
+  /* The change box slides to the bottom, near the thumb */
+  .change-dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    padding: 24px 16px 18px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .change-dialog form {
+    gap: 14px;
+  }
+
+  .change-dialog h2 {
+    font-size: 25px;
+  }
+
+  .change-amount {
+    gap: 14px;
+  }
+
+  .change-amount button {
+    width: 56px;
+    height: 56px;
+  }
+
+  .change-amount .price-tag {
+    padding: 0 18px 0 38px;
+  }
+
+  .change-amount input {
+    height: 66px;
+  }
+
+  .change-buttons {
+    flex-direction: column-reverse;
+  }
 }
 
 /* Very small phone: only the short name fits */
 @media (max-width: 380px) {
+  .details-top {
+    gap: 8px;
+  }
+
+  .details-top .vegetable-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .details-top h2 {
+    font-size: 22px;
+  }
+
   .row .hint {
     display: none;
   }

@@ -64,7 +64,9 @@ export default function Orders() {
           </div>
         </section>
 
+        {/* The key closes old messages when another vegetable, day or number of days is chosen */}
         <VegetableDetails
+          key={`${day.today} ${buyDays} ${open.code}`}
           vegetable={open}
           buyDays={buyDays}
           when={buyDays === 1 ? `on ${first}` : `in ${buyDays} days`}

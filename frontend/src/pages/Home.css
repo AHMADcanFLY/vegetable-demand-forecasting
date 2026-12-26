@@ -1,0 +1,367 @@
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The big purple area. No other page has it, so this one looks like the main page. */
+.welcome {
+  flex: 1;
+  display: flex;
+  background: var(--aubergine);
+  color: white;
+}
+
+.welcome-columns {
+  flex: 1;
+  min-width: 0;
+  max-width: 1560px;
+  display: flex;
+  gap: 72px;
+  margin: 0 auto;
+  padding: 44px 46px 44px 32px;
+}
+
+.welcome-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.welcome h1 {
+  font-size: clamp(56px, 5.3vw, 80px);
+  line-height: 1.02;
+}
+
+.welcome h1 span {
+  white-space: nowrap;
+}
+
+.welcome p {
+  max-width: 460px;
+  margin: 0;
+  font-size: 22px;
+}
+
+.welcome-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.welcome .button {
+  min-height: 62px;
+  padding: 0 28px;
+  font-size: 22px;
+}
+
+.button.yellow {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--aubergine);
+}
+
+.button.outline {
+  border-color: white;
+  background: none;
+}
+
+.welcome :focus-visible {
+  outline-color: white;
+}
+
+/* The stall: a striped shade, and a shelf with 8 crates */
+.stall {
+  flex: 1.45 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shade {
+  position: relative;
+  display: flex;
+  margin: 0 -14px;
+}
+
+.shade span {
+  flex: 1;
+  height: 74px;
+  border-radius: 0 0 50% 50% / 0 0 24px 24px;
+  background: var(--lilac);
+}
+
+.shade span:nth-child(odd) {
+  background: var(--yellow);
+}
+
+.shelf {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  margin: -22px 0 0;
+  padding: 26px 18px 18px;
+  border-radius: 0 0 20px 20px;
+  background: var(--pale-blue);
+  list-style: none;
+}
+
+.shelf li {
+  display: flex;
+}
+
+.crate {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 14px;
+  border-radius: 14px;
+  background: white;
+  color: var(--aubergine);
+  text-align: center;
+  text-decoration: none;
+}
+
+.crate .vegetable-icon {
+  margin: auto;
+}
+
+.crate strong {
+  margin: 9px 0;
+  font-size: 18.5px;
+  line-height: 1.2;
+}
+
+.crate:hover strong {
+  text-decoration: underline;
+}
+
+.crate:focus-visible {
+  outline-color: #2456c7;
+}
+
+.crate-kg {
+  align-self: stretch;
+  height: 42px;
+  background: var(--yellow);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 41px;
+}
+
+.crate-kg span {
+  font-family: var(--heading);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.crate-kg.changed {
+  background: var(--aubergine);
+  color: white;
+}
+
+.crate-kg.none {
+  background: var(--line);
+}
+
+/* Four short facts below */
+.today {
+  width: 100%;
+  max-width: 1560px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 40px;
+  margin: 0 auto;
+  padding: 28px 32px 24px;
+}
+
+.fact {
+  padding-left: 20px;
+  border-left: 4px solid var(--yellow);
+}
+
+.fact h2 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.fact p {
+  margin: 3px 0 0;
+}
+
+.fact a {
+  display: inline-block;
+  padding: 9px 0 6px;
+  font-weight: 700;
+}
+
+@media (max-width: 1300px) {
+  .welcome-columns {
+    gap: 48px;
+  }
+
+  .fact h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .welcome-columns {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 16px;
+  }
+
+  .welcome-text {
+    display: contents;
+  }
+
+  .welcome h1 {
+    order: 1;
+    font-size: 40px;
+    line-height: 1.04;
+  }
+
+  .welcome p {
+    order: 2;
+    max-width: none;
+    margin-top: -8px;
+    font-size: 18px;
+  }
+
+  .stall {
+    order: 3;
+    margin: 0 -4px;
+  }
+
+  .welcome-buttons {
+    order: 4;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .welcome .button {
+    flex: 1;
+    min-height: 50px;
+    padding: 0 6px;
+    font-size: 18px;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .shade {
+    margin: 0 -4px;
+  }
+
+  .shade span {
+    height: 34px;
+    border-radius: 0 0 50% 50% / 0 0 11px 11px;
+  }
+
+  .shade span:nth-child(n + 10) {
+    display: none;
+  }
+
+  .shelf {
+    gap: 5px;
+    margin-top: -10px;
+    padding: 16px 6px 6px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .crate {
+    padding-top: 8px;
+    border-radius: 8px;
+  }
+
+  .crate .vegetable-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .crate strong {
+    margin: 5px 0;
+    font-size: 12.5px;
+  }
+
+  .crate-kg {
+    height: 28px;
+    font-size: 14px;
+    line-height: 27px;
+  }
+
+  .crate-kg span {
+    font-size: 20px;
+  }
+
+  .today {
+    display: block;
+    padding: 4px 16px 6px;
+  }
+
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fact::before {
+    content: '';
+    width: 5px;
+    height: 26px;
+    background: var(--yellow);
+  }
+
+  .fact h2 {
+    flex: 1;
+    font-family: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* On a phone the stock button is already above, so this fact is not repeated */
+  .fact p,
+  .fact:first-child {
+    display: none;
+  }
+
+  .fact:last-child {
+    border-bottom: 0;
+  }
+
+  .fact a {
+    padding: 12px 0;
+    font-weight: 400;
+  }
+}
+
+/* Very small phone */
+@media (max-width: 380px) {
+  .welcome .button {
+    font-size: 16px;
+  }
+
+  .shelf {
+    gap: 4px;
+    padding: 16px 4px 4px;
+  }
+
+  .crate strong {
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+}

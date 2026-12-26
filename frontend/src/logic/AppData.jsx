@@ -15,6 +15,9 @@ export function AppDataProvider({ children }) {
   // Each demo day keeps its own stock: { '2023-06-16': { kg: { code: 6 }, time: '21:05' } }
   const [allStock, setAllStock] = useState(() => load('stock', {}))
 
+  // Own amounts, kept for each demo day and number of days: { '2023-06-16, 1 day': { code: 21 } }
+  const [allChanges, setAllChanges] = useState(() => load('changes', {}))
+
   // Read the forecasts once, when the app opens
   useEffect(() => {
     fetch('./forecasts.json')
@@ -33,17 +36,25 @@ export function AppDataProvider({ children }) {
   useEffect(() => save('today', today), [today])
   useEffect(() => save('buyDays', buyDays), [buyDays])
   useEffect(() => save('stock', allStock), [allStock])
+  useEffect(() => save('changes', allChanges), [allChanges])
 
   const day = days.find((d) => d.today === today) ?? days[0]
   const stock = day && allStock[day.today]
-  // Worked out again every time the day, the stock or the number of days changes
-  const vegetables = day ? workOutDay(day, buyDays, stock?.kg) : []
+  const changesKey = day && `${day.today}, ${buyDays} day`
+  const changes = allChanges[changesKey] ?? {}
+  // Worked out again every time the day, the stock, the number of days or an own amount changes
+  const vegetables = day ? workOutDay(day, buyDays, stock?.kg, changes) : []
 
   function saveStock(kg) {
     const time = new Date().toTimeString().slice(0, 5)
     setAllStock({ ...allStock, [day.today]: { kg, time } })
   }
 
-  const value = { status, days, day, setToday, buyDays, setBuyDays, stock, saveStock, vegetables }
+  // kg is the shopkeeper's own amount. undefined goes back to our suggestion.
+  function saveAmount(code, kg) {
+    setAllChanges({ ...allChanges, [changesKey]: { ...changes, [code]: kg } })
+  }
+
+  const value = { status, days, day, setToday, buyDays, setBuyDays, stock, saveStock, vegetables, saveAmount }
   return <AppData.Provider value={value}>{children}</AppData.Provider>
 }

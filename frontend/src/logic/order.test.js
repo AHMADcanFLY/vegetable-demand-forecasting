@@ -46,6 +46,15 @@ test('the totals for 1, 2 and 3 days, no stock and the festival are the same as 
   assert.equal(totalOrder(workOutDay(dayOf('2023-06-21'), 1, STOCK)), 147)
 })
 
+test('an own amount replaces our suggestion, and the total follows', () => {
+  const vegetables = workOutDay(dayOf('2023-06-16'), 1, STOCK, { [code('Broccoli')]: 21 })
+  const broccoli = vegetables.find((v) => v.name === 'Broccoli')
+  assert.equal(broccoli.amount, 21)
+  assert.equal(broccoli.result.order, 18)
+  assert.equal(broccoli.isChanged, true)
+  assert.equal(totalOrder(vegetables), 132)
+})
+
 test('with more stock than needed the order is 0, never negative', () => {
   const eggplant = friday(1, { [code('Eggplant')]: 40 })[0].result
   assert.equal(eggplant.order, 0)
